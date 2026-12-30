@@ -73,11 +73,14 @@ const sitemap =
 await emit(join(dist, "sitemap.xml"), sitemap);
 console.log("  ✓ sitemap.xml (" + routes.length + " URLs)");
 
-// Endereço antigo da lista de áreas: leva para os departamentos na página inicial.
-await emit(
-  join(dist, "areas-de-atuacao", "index.html"),
-  `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Departamentos</title><link rel="canonical" href="${siteUrl}/"><meta http-equiv="refresh" content="0; url=/#departamentos"><a href="/#departamentos">Departamentos</a></html>\n`,
-);
+// Endereços que existiram por pouco tempo: levam para a página dos departamentos.
+for (const slug of ["publico", "privado"]) {
+  const to = `/areas-de-atuacao#departamento-${slug}`;
+  await emit(
+    join(dist, `departamento-${slug}`, "index.html"),
+    `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Departamentos</title><link rel="canonical" href="${siteUrl}/areas-de-atuacao"><meta http-equiv="refresh" content="0; url=${to}"><a href="${to}">Departamentos</a></html>\n`,
+  );
+}
 
 // Lista de publicações no llms.txt e no feed RSS.
 const llmsFile = join(dist, "llms.txt");

@@ -1,62 +1,81 @@
 import { useEffect, useMemo, useState } from "react";
 import { useSearchParams } from "react-router-dom";
+import { Search } from "lucide-react";
 import { Page } from "@/components/motion/Page";
+import { Reveal } from "@/components/motion/Reveal";
 import { PageHeader } from "@/components/layout/PageHeader";
-import { PostList } from "@/components/blog/PostList";
+import { PostCard } from "@/components/blog/PostCard";
+import { PostCardSkeleton } from "@/components/blog/PostCardSkeleton";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { departments } from "@/data/departments";
-import { posts } from "@/lib/posts";
+import { categories } from "@/lib/posts";
+import { usePosts } from "@/hooks/use-posts";
 import { cn } from "@/lib/utils";
 
 const PAGE = 12;
-const plain = (s: string) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
 export default function Blog() {
   const [params, setParams] = useSearchParams();
-  const [q, setQ] = useState("");
-  const [shown, setShown] = useState(PAGE);
   // O HTML pré-renderizado traz a lista completa; o filtro do endereço só entra depois de montar.
   const [mounted, setMounted] = useState(false);
   useEffect(() => setMounted(true), []);
-  const department = mounted ? departments.find((d) => d.slug === params.get("departamento"))?.slug : undefined;
+  const category = (mounted && params.get("categoria")) || undefined;
+  const [shown, setShown] = useState(PAGE);
+  const [q, setQ] = useState("");
+  const { data, isLoading } = usePosts(category);
 
   const list = useMemo(() => {
-    const term = plain(q.trim());
-    return posts.filter((p) => (!department || p.department === department) && (!term || plain(`${p.title} ${p.excerpt} ${p.subject}`).includes(term)));
-  }, [department, q]);
-  useEffect(() => setShown(PAGE), [department, q]);
+    const term = q.trim().toLowerCase();
+    if (!term) return data ?? [];
+    return (data ?? []).filter((p) => (p.title + " " + p.excerpt).toLowerCase().includes(term));
+  }, [data, q]);
 
-  const tab = (label: string, slug?: string) => (
-    <button
-      key={label}
-      type="button"
-      aria-pressed={department === slug}
-      onClick={() => setParams(slug ? { departamento: slug } : {}, { replace: true })}
-      className={cn("border-b-2 pb-2 text-[15px] transition-colors", department === slug ? "border-gold-500 text-navy-950" : "border-transparent text-navy-600 hover:text-navy-950")}
-    >
-      {label}
-    </button>
-  );
+  const pick = (c?: string) => {
+    const next = new URLSearchParams(params);
+    if (c) next.set("categoria", c);
+    else next.delete("categoria");
+    setParams(next, { replace: true });
+  };
+
+  const chip = (active: boolean) =>
+    cn(
+      "h-9 rounded-sm border px-4 text-xs font-medium transition-colors",
+      active ? "border-navy-950 bg-navy-950 text-silver" : "border-input bg-background text-navy-850 hover:bg-navy-50",
+    );
 
   return (
-    <Page title="Blog: artigos e notícias" description="Artigos e notícias sobre servidor público, precatórios, INSS, família, direito bancário e condomínios, publicados pelo escritório Barbosa & Mortari.">
-      <PageHeader title="Blog" description="Decisões, mudanças na lei e dúvidas que aparecem no atendimento." />
-      <section className="container pb-24 md:pb-32">
-        <div className="mb-6 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
-          <div className="flex flex-wrap gap-x-7 gap-y-2">
-            {tab("Tudo")}
-            {departments.map((d) => tab(d.name, d.slug))}
+    <Page title="Blog" description="Artigos informativos do Barbosa & Mortari Advogados sobre direito público, bancário, imobiliário, condominial e outras áreas.">
+      <PageHeader eyebrow="Blog" title="Artigos e análises jurídicas" description="Conteúdo de caráter informativo sobre temas da nossa atuação. Não substitui a consulta a um advogado." />
+      <section className="container py-14 md:py-20">
+        <div className="flex flex-col gap-5 border-b pb-8 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
+            <button type="button" className={chip(!category)} onClick={() => pick()}>Todos</button>
+            {categories.map((c) => (
+              <button key={c} type="button" className={chip(category === c)} onClick={() => pick(c)}>
+                {c}
+              </button>
+            ))}
           </div>
-          <label className="w-full md:w-72">
-            <span className="sr-only">Buscar no blog</span>
-            <Input type="search" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar no blog" />
+          <label className="relative w-full lg:w-72">
+            <span className="sr-only">Buscar artigos</span>
+            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+            <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar artigos" className="pl-10" />
           </label>
         </div>
-        <PostList posts={list.slice(0, shown)} excerpt />
-        {list.length === 0 && <p className="border-t border-navy-200 py-12 text-[15px] text-navy-700">Nada encontrado para esta busca.</p>}
+        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {isLoading
+            ? Array.from({ length: 3 }).map((_, i) => <PostCardSkeleton key={i} />)
+            : list.slice(0, shown).map((p, i) => (
+                <Reveal key={p.slug} delay={(i % 3) * 0.05}>
+                  <PostCard post={p} />
+                </Reveal>
+              ))}
+        </div>
         {list.length > shown && (
-          <Button variant="outline" className="mt-6" onClick={() => setShown((n) => n + PAGE)}>Mostrar mais</Button>
+          <Button variant="outline" className="mt-10" onClick={() => setShown((n) => n + PAGE)}>Mostrar mais</Button>
+        )}
+        {!isLoading && list.length === 0 && (
+          <p className="py-16 text-center text-sm text-muted-foreground">Nenhum artigo encontrado para esta busca.</p>
         )}
       </section>
     </Page>

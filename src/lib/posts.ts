@@ -9,7 +9,7 @@ export type Post = {
   excerpt: string;
   kind: "artigo" | "noticia";
   department: DepartmentSlug;
-  subject: string;
+  category: string;
   date: string;
   updated?: string;
   author: string;
@@ -22,6 +22,7 @@ export type Post = {
 
 /** Todas as publicações, da mais recente para a mais antiga. */
 export const posts: Post[] = list;
+export const categories = Array.from(new Set(posts.map((p) => p.category)));
 
 /** Na pré-renderização, entrega o texto de cada publicação já carregado (no navegador fica vazio). */
 export const PostHtmlContext = createContext<((slug: string) => string | undefined) | null>(null);

@@ -3,7 +3,7 @@ titulo: Due diligence imobiliária: o que verificar antes de comprar um imóvel
 resumo: Matrícula, certidões e situação fiscal: a análise prévia é a forma mais eficaz de evitar litígios na compra de imóveis.
 tipo: artigo
 departamento: privado
-assunto: Imobiliário
+assunto: Direito Imobiliário
 data: 2026-08-05
 autor: Matheus Barbosa
 ---

@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 export type Seo = {
   title?: string;
   description?: string;
-  /** Path inside /public, e.g. "assets/og-escritorio.jpg". */
+  /** Path inside /public, e.g. "assets/equipe.jpg". */
   image?: string;
   type?: "website" | "article";
   noindex?: boolean;

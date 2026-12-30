@@ -1,10 +1,8 @@
 import { Link, useParams } from "react-router-dom";
 import { Page } from "@/components/motion/Page";
 import { Button } from "@/components/ui/button";
-import { areaPageBySlug } from "@/data/area-pages";
-import { areaBySlug } from "@/data/areas";
-import { departmentBySlug } from "@/data/departments";
-import { posts as allPosts } from "@/lib/posts";
+import { areaPageBySlug, areaPages } from "@/data/area-pages";
+import { usePosts } from "@/hooks/use-posts";
 import { site } from "@/lib/site";
 import { formatDate } from "@/lib/utils";
 import NotFound from "@/pages/NotFound";
@@ -14,11 +12,12 @@ const link = "underline decoration-gold-500 decoration-1 underline-offset-[5px] 
 export default function AreaDetail() {
   const { slug = "" } = useParams();
   const page = areaPageBySlug(slug);
+  const { data: allPosts } = usePosts();
   if (!page) return <NotFound />;
 
   const url = `${site.url}/areas-de-atuacao/${page.slug}`;
-  const department = departmentBySlug(areaBySlug(page.slug)!.department);
-  const posts = allPosts.filter((p) => p.department === department.slug).slice(0, 3);
+  const posts = page.postCategory ? allPosts.filter((p) => p.category === page.postCategory).slice(0, 3) : [];
+  const others = areaPages.filter((p) => p.slug !== page.slug);
 
   return (
     <Page
@@ -50,7 +49,7 @@ export default function AreaDetail() {
           "@type": "BreadcrumbList",
           itemListElement: [
             { "@type": "ListItem", position: 1, name: "Início", item: `${site.url}/` },
-            { "@type": "ListItem", position: 2, name: department.name, item: site.url + department.path },
+            { "@type": "ListItem", position: 2, name: "Departamentos", item: `${site.url}/areas-de-atuacao` },
             { "@type": "ListItem", position: 3, name: page.h1, item: url },
           ],
         },
@@ -60,7 +59,7 @@ export default function AreaDetail() {
         <nav aria-label="Trilha de navegação" className="text-sm text-navy-600">
           <Link to="/" className="hover:text-navy-950">Início</Link>
           <span aria-hidden className="mx-2 text-navy-300">/</span>
-          <Link to={department.path} className="hover:text-navy-950">{department.name}</Link>
+          <Link to="/areas-de-atuacao" className="hover:text-navy-950">Departamentos</Link>
         </nav>
 
         <h1 className="mt-6 font-serif text-[40px] leading-[1.08] text-navy-950 sm:text-[54px]">{page.h1}</h1>
@@ -107,7 +106,7 @@ export default function AreaDetail() {
 
         {posts.length > 0 && (
           <section className="mt-12" aria-labelledby="artigos">
-            <h2 id="artigos" className="font-serif text-[24px] text-navy-950">No blog</h2>
+            <h2 id="artigos" className="font-serif text-[24px] text-navy-950">Artigos relacionados</h2>
             <ul className="mt-3">
               {posts.map((p) => (
                 <li key={p.slug} className="border-t border-navy-200 py-4">
@@ -120,12 +119,20 @@ export default function AreaDetail() {
         )}
 
         <section className="mt-12 border-t border-navy-200 pt-8">
-          <p className="text-[17px] text-navy-800">Quem cuida destes casos é {department.lead}, à frente do {department.name.toLowerCase()}.</p>
+          <p className="text-[17px] text-navy-800">Para falar com os sócios sobre o seu caso:</p>
           <Button asChild size="lg" variant="accent" className="mt-4">
             <a href={site.whatsapp} target="_blank" rel="noreferrer">Falar pelo WhatsApp</a>
           </Button>
           <p className="mt-10 text-sm text-navy-600">
-            Veja também <Link to={department.path} className={link}>o que mais o departamento atende</Link>.
+            Veja também:{" "}
+            {others.map((o, i) => (
+              <span key={o.slug}>
+                <Link to={"/areas-de-atuacao/" + o.slug} className={link}>{o.h1}</Link>
+                {i < others.length - 1 ? ", " : ""}
+              </span>
+            ))}
+            {" "}e{" "}
+            <Link to="/areas-de-atuacao" className={link}>outros assuntos que atendemos</Link>.
           </p>
           <p className="mt-6 text-xs text-navy-500">
             Conteúdo informativo, revisado em {formatDate(page.reviewed)}. Não substitui a análise do caso concreto.

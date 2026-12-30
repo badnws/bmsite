@@ -1,25 +1,38 @@
 import { Link, useParams } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
 import { Page } from "@/components/motion/Page";
+import { Reveal } from "@/components/motion/Reveal";
 import { PostBody } from "@/components/blog/PostBody";
-import { kindLabel, PostList } from "@/components/blog/PostList";
+import { PostCard } from "@/components/blog/PostCard";
+import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
-import { departmentBySlug } from "@/data/departments";
-import { memberByName } from "@/data/team";
-import { posts } from "@/lib/posts";
+import { GoldBar } from "@/components/brand/GoldBar";
+import { usePost, usePosts } from "@/hooks/use-posts";
 import { asset, formatDate } from "@/lib/utils";
 import { site } from "@/lib/site";
 
-const link = "underline decoration-gold-500 decoration-1 underline-offset-[5px] hover:decoration-navy-950";
-
 export default function BlogPost() {
   const { slug = "" } = useParams();
-  const post = posts.find((p) => p.slug === slug);
+  const { data: post, isLoading } = usePost(slug);
+  const { data: all } = usePosts();
+  const related = (all ?? []).filter((p) => p.slug !== slug).slice(0, 2);
+
+  if (isLoading) {
+    return (
+      <div className="container max-w-3xl py-24">
+        <Skeleton className="h-3 w-32" />
+        <Skeleton className="mt-6 h-12 w-full" />
+        <Skeleton className="mt-3 h-12 w-2/3" />
+        <Skeleton className="mt-10 h-64 w-full" />
+      </div>
+    );
+  }
 
   if (!post) {
     return (
-      <Page title="Publicação não encontrada" noindex>
+      <Page title="Artigo não encontrado" noindex>
         <div className="container flex flex-col items-start gap-6 py-32">
-          <h1 className="font-serif text-5xl text-navy-950">Publicação não encontrada</h1>
+          <h1 className="font-display text-5xl text-navy-950">Artigo não encontrado</h1>
           <Button asChild variant="outline">
             <Link to="/blog">Voltar ao blog</Link>
           </Button>
@@ -27,10 +40,6 @@ export default function BlogPost() {
       </Page>
     );
   }
-
-  const department = departmentBySlug(post.department);
-  const others = posts.filter((p) => p.slug !== slug);
-  const related = [...others.filter((p) => p.department === post.department), ...others.filter((p) => p.department !== post.department)].slice(0, 3);
 
   return (
     <Page
@@ -46,12 +55,12 @@ export default function BlogPost() {
           mainEntityOfPage: `${site.url}/blog/${post.slug}`,
           headline: post.title,
           description: post.excerpt,
-          image: `${site.url}/${post.image ?? "assets/og-escritorio.jpg"}`,
+          image: `${site.url}/${post.image ?? "assets/cover-navy.jpg"}`,
           datePublished: post.date,
           dateModified: post.updated ?? post.date,
           inLanguage: "pt-BR",
-          articleSection: post.subject,
-          author: memberByName(post.author) ? { "@type": "Person", name: post.author, url: `${site.url}/equipe` } : { "@id": `${site.url}/#escritorio` },
+          articleSection: post.category,
+          author: { "@type": "Person", name: post.author, url: `${site.url}/equipe` },
           publisher: { "@id": `${site.url}/#escritorio` },
         },
         {
@@ -65,38 +74,56 @@ export default function BlogPost() {
         },
       ]}
     >
-      <article className="container max-w-[760px] pb-20 pt-12 md:pt-16">
-        <nav aria-label="Trilha de navegação" className="text-sm text-navy-600">
-          <Link to="/blog" className="hover:text-navy-950">Blog</Link>
-          <span aria-hidden className="mx-2 text-navy-300">/</span>
-          <Link to={department.path} className="hover:text-navy-950">{department.name}</Link>
-        </nav>
-        <h1 className="mt-6 font-serif text-[36px] leading-[1.12] text-navy-950 sm:text-[48px]">{post.title}</h1>
-        <p className="mt-5 text-[18px] leading-relaxed text-navy-700">{post.excerpt}</p>
-        <p className="mt-6 text-sm leading-relaxed text-navy-600">
-          {kindLabel(post)} de {memberByName(post.author) ? <Link to="/equipe" className={"text-navy-950 " + link}>{post.author}</Link> : post.author}
-          , <time dateTime={post.date}>{formatDate(post.date)}</time>
-          {post.updated && <> (atualizado em <time dateTime={post.updated}>{formatDate(post.updated)}</time>)</>}. {post.readingTime} min de leitura.
-        </p>
-        {post.image && <img src={asset(post.image)} alt={post.imageAlt ?? ""} decoding="async" className="mt-10 w-full" />}
-        <div className="mt-10 border-t border-navy-200 pt-10">
+      <article>
+        <header className="bg-paper">
+          <div className="container max-w-3xl py-16 md:py-20">
+            <nav aria-label="Trilha" className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide2 text-muted-foreground">
+              <Link to="/blog" className="hover:text-navy-950">Blog</Link>
+              <span aria-hidden>/</span>
+              <Link to={"/blog?categoria=" + encodeURIComponent(post.category)} className="text-gold-800 hover:text-gold-900">{post.category}</Link>
+            </nav>
+            <h1 className="mt-6 font-display text-[44px] font-medium leading-[1.05] text-navy-950 md:text-6xl">{post.title}</h1>
+            <p className="mt-6 text-[17px] leading-relaxed text-muted-foreground">{post.excerpt}</p>
+            <div className="mt-8 flex flex-wrap items-center gap-x-3 gap-y-1 text-sm text-muted-foreground">
+              <span className="font-medium text-navy-850">{post.author}</span>
+              <span aria-hidden>·</span>
+              <time dateTime={post.date}>{formatDate(post.date)}</time>
+              <span aria-hidden>·</span>
+              {post.updated && <><span>atualizado em {formatDate(post.updated)}</span><span aria-hidden>·</span></>}
+              <span>{post.readingTime} min de leitura</span>
+            </div>
+          </div>
+          <GoldBar className="h-px bg-gold-500 bg-none" />
+        </header>
+        <Reveal className="container max-w-3xl py-16">
+          {post.image && <img src={asset(post.image)} alt={post.imageAlt ?? ""} decoding="async" className="mb-10 w-full" />}
           <PostBody key={post.slug} slug={post.slug} />
-        </div>
-        {post.source && (
-          <p className="mt-10 text-sm text-navy-600">
-            Fonte: {post.sourceUrl ? <a href={post.sourceUrl} target="_blank" rel="noreferrer" className={"text-navy-950 " + link}>{post.source}</a> : post.source}
-          </p>
-        )}
-        <p className="mt-10 border-t border-navy-200 pt-6 text-sm leading-relaxed text-navy-600">
-          Conteúdo informativo, que não substitui a análise do caso concreto. Dúvidas sobre o tema podem ser enviadas pela{" "}
-          <Link to="/contato" className={"text-navy-950 " + link}>página de contato</Link>.
-        </p>
+          {post.source && (
+            <p className="mt-10 text-sm text-muted-foreground">
+              Fonte:{" "}
+              {post.sourceUrl ? <a href={post.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-navy-700 underline decoration-gold-500 underline-offset-4 hover:text-gold-800">{post.source}</a> : post.source}
+            </p>
+          )}
+          <aside className="mt-14 rounded-sm border bg-paper p-6 text-sm leading-relaxed text-muted-foreground">
+            Este conteúdo tem caráter exclusivamente informativo e não substitui a consulta a um advogado. Para análise do seu caso,{" "}
+            <Link to="/contato" className="font-medium text-navy-700 underline decoration-gold-500 underline-offset-4 hover:text-gold-800">entre em contato</Link>.
+          </aside>
+          <Button asChild variant="ghost" className="mt-10 -ml-4">
+            <Link to="/blog">
+              <ArrowLeft /> Voltar ao blog
+            </Link>
+          </Button>
+        </Reveal>
       </article>
       {related.length > 0 && (
-        <section className="bg-navy-50">
-          <div className="container max-w-[760px] py-16">
-            <h2 className="mb-6 font-serif text-[28px] text-navy-950">Outras publicações</h2>
-            <PostList posts={related} />
+        <section className="border-t bg-paper">
+          <div className="container py-20">
+            <h2 className="font-display text-3xl font-medium text-navy-950">Leia também</h2>
+            <div className="mt-10 grid gap-6 md:grid-cols-2">
+              {related.map((p) => (
+                <PostCard key={p.slug} post={p} />
+              ))}
+            </div>
           </div>
         </section>
       )}

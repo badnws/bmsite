@@ -1,11 +1,20 @@
 import type { ReactNode } from "react";
+import { Eyebrow } from "@/components/brand/Eyebrow";
+import { GoldBar } from "@/components/brand/GoldBar";
+import { asset } from "@/lib/utils";
 
-/** Abertura das páginas internas. */
-export function PageHeader({ title, description }: { title: ReactNode; description?: ReactNode }) {
+type PageHeaderProps = { eyebrow: string; title: ReactNode; description?: ReactNode };
+
+export function PageHeader({ eyebrow, title, description }: PageHeaderProps) {
   return (
-    <section className="container pb-12 pt-16 md:pb-16 md:pt-24">
-      <h1 className="max-w-[18ch] font-serif text-[42px] leading-[1.06] text-navy-950 md:text-[64px]">{title}</h1>
-      {description && <p className="mt-6 max-w-[58ch] text-[17px] leading-relaxed text-navy-700">{description}</p>}
+    <section className="relative overflow-hidden bg-navy-950">
+      <img src={asset("assets/logo-mark.webp")} alt="" aria-hidden className="pointer-events-none absolute -right-24 top-1/2 w-[520px] -translate-y-1/2 opacity-[0.06]" />
+      <div className="container relative flex flex-col gap-5 pb-16 pt-14 md:pb-20 md:pt-20">
+        <Eyebrow inverse>{eyebrow}</Eyebrow>
+        <h1 className="max-w-3xl font-display text-5xl font-medium leading-[1.04] text-silver md:text-6xl">{title}</h1>
+        {description && <p className="max-w-2xl text-[15px] leading-relaxed text-navy-200">{description}</p>}
+      </div>
+      <GoldBar />
     </section>
   );
 }

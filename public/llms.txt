@@ -19,7 +19,6 @@ Conteúdo de caráter informativo, nos termos do Provimento n.º 205/2021 do Con
 - **Previdenciário (INSS)**: aposentadoria por idade urbana e rural, revisão de aposentadoria, auxílio-acidente, ação acidentária, benefícios por incapacidade, BPC/LOAS e pensão por morte, no requerimento administrativo e na Justiça, inclusive no Juizado Especial Federal.
 - **Direito público e administrativo**: licitações e contratos administrativos (Lei n.º 14.133/2021), improbidade administrativa, responsabilidade civil do Estado, saúde pública (SUS), terceiro setor (associações e cooperativas), processos administrativos disciplinares, autos de infração, licenças e autorizações e mandado de segurança.
 - **Criminal e trânsito**: defesa em ações penais, defesa em processo de suspensão do direito de dirigir e recursos de multas (defesa prévia, JARI e CETRAN).
-- **Ambiental e eleitoral**: autos de infração e embargos ambientais; assessoria a candidatos.
 
 ## Departamento privado (à frente: Anthony Mortari)
 
@@ -29,6 +28,8 @@ Conteúdo de caráter informativo, nos termos do Provimento n.º 205/2021 do Con
 - **Empresas e contratos**: defesa cível de empresas, contratos empresariais e com fornecedores, prestação de serviços, distratos e rescisões, notificações extrajudiciais e consultoria preventiva.
 - **Trabalhista**: reclamações trabalhistas, defesa de empresas com preposição em audiências, verbas rescisórias, horas extras e adicionais, acordos e rescisões.
 - **Condomínios e imóveis**: assessoria a síndicos e condomínios (convenção, regimento e assembleias), cobrança condominial, due diligence imobiliária, compra e venda, locação, usucapião, regularização de imóveis e cancelamento de indisponibilidades.
+
+Também atuamos em direito ambiental e eleitoral.
 
 ## Onde atuamos
 
@@ -49,8 +50,7 @@ Justiça Estadual do Paraná, Justiça Federal (incluindo o TRF4 e os Juizados E
 ## Páginas
 
 - [Início](https://barbosamortari.com.br/): departamentos, escritório, sócios, blog e contato
-- [Departamento público](https://barbosamortari.com.br/departamento-publico): servidores, policiais militares, precatórios, INSS e direito administrativo
-- [Departamento privado](https://barbosamortari.com.br/departamento-privado): família, bancário, cível, empresas, trabalhista e condomínios
+- [Departamentos](https://barbosamortari.com.br/areas-de-atuacao): departamento público e departamento privado, com cada assunto atendido
 - [Golpe do PIX e fraudes bancárias](https://barbosamortari.com.br/areas-de-atuacao/golpe-do-pix-e-fraudes-bancarias): quando o banco responde, o que fazer logo após o golpe (MED do PIX) e como funciona a ação
 - [Precatórios e RPVs](https://barbosamortari.com.br/areas-de-atuacao/precatorios-e-rpv): cessão de precatórios, deságio, mudanças da EC 136/2025 e precatório de pessoa falecida
 - [Servidor público](https://barbosamortari.com.br/areas-de-atuacao/servidor-publico): aposentadoria no RPPS e na ParanaPrevidência, abono de permanência, pensão e isenções por doença grave

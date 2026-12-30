@@ -1,7 +1,6 @@
 /**
- * Páginas próprias de algumas matérias (/areas-de-atuacao/<slug>). O endereço antigo foi mantido
- * de propósito, para não perder a posição já conquistada no Google.
- * As demais matérias ficam descritas na página do departamento.
+ * Páginas próprias de áreas de atuação (/areas-de-atuacao/<slug>).
+ * Só ganham página as áreas com conteúdo aqui; as demais continuam descritas em /areas-de-atuacao.
  * Texto informativo (Provimento 205/2021): sem promessa de resultado e sem captação.
  * Revisar sempre que a legislação ou a jurisprudência citada mudar (campo `reviewed`).
  */
@@ -15,6 +14,8 @@ export type AreaPage = {
   intro: string[];
   sections: AreaSection[];
   faq: { q: string; a: string }[];
+  /** Categoria de artigos do blog relacionada, se houver. */
+  postCategory?: string;
   /** Data da última revisão do conteúdo (AAAA-MM-DD). */
   reviewed: string;
 };
@@ -108,6 +109,7 @@ export const areaPages: AreaPage[] = [
         a: "Sim. O atendimento é on-line para clientes de fora de Londrina.",
       },
     ],
+    postCategory: "Direito Bancário",
     reviewed: "2026-11-05",
   },
   {

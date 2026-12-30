@@ -1,9 +1,10 @@
 export const site = {
   name: "Barbosa & Mortari Advogados",
+  tagline: "Advocacia estratégica e especializada",
   /** Domínio de produção — usado em canonical, Open Graph, sitemap e llms.txt. */
   url: "https://barbosamortari.com.br",
   description:
-    "Advogados em Londrina/PR, atendimento on-line em todo o Brasil: servidores, precatórios, INSS, família, bancário, cível e empresas.",
+    "Advogados em Londrina/PR, atendimento on-line em todo o Brasil: direito público, precatórios, servidor público, INSS, golpe do PIX e fraudes bancárias.",
   city: "Londrina/PR",
   address: {
     street: "Rua Pernambuco, 390, sala 407, Centro",
@@ -22,12 +23,19 @@ export const site = {
   ],
   /** Registro da sociedade (identificação exigida pelo Provimento 205/2021). */
   registration: { oab: "OAB/PR 23.014", cnpj: "65.844.801/0001-89" },
-  /** Menu do cabeçalho. */
-  menu: [
-    { to: "/departamento-publico", label: "Departamento público" },
-    { to: "/departamento-privado", label: "Departamento privado" },
-    { to: "/escritorio", label: "O escritório" },
-    { to: "/equipe", label: "Sócios" },
+  /** Seções da página inicial — usadas no menu do cabeçalho. */
+  sections: [
+    { to: "/#areas", label: "Departamentos" },
+    { to: "/#escritorio", label: "Escritório" },
+    { to: "/#socios", label: "Sócios" },
+    { to: "/blog", label: "Artigos" },
+    { to: "/#contato", label: "Contato" },
+  ],
+  /** Páginas internas — também definem as rotas pré-renderizadas. */
+  nav: [
+    { to: "/escritorio", label: "O Escritório" },
+    { to: "/areas-de-atuacao", label: "Departamentos" },
+    { to: "/equipe", label: "Equipe" },
     { to: "/blog", label: "Blog" },
     { to: "/contato", label: "Contato" },
   ],

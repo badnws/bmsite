@@ -3,7 +3,7 @@ titulo: Nova Lei de Licitações: pontos de atenção para fornecedores
 resumo: Com a Lei n.º 14.133/2021 plenamente em vigor, empresas que contratam com o poder público precisam revisar procedimentos e documentos.
 tipo: artigo
 departamento: publico
-assunto: Público
+assunto: Direito Público
 data: 2026-07-18
 autor: Matheus Barbosa
 ---

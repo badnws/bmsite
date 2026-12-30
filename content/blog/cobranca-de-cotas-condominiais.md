@@ -3,7 +3,7 @@ titulo: Inadimplência condominial: caminhos para uma cobrança eficiente
 resumo: Desde o CPC de 2015, a cota condominial é título executivo extrajudicial. Veja como estruturar a cobrança com segurança e celeridade.
 tipo: artigo
 departamento: privado
-assunto: Condominial
+assunto: Direito Condominial
 data: 2026-08-28
 autor: Matheus Barbosa
 ---

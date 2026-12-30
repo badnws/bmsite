@@ -3,7 +3,7 @@
 Site estático (Vite + React, pré-renderizado) de barbosamortari.com.br. A branch `main` é a que a Coolify publica. Este repositório é público: nada de nome de cliente, número de processo ou dado interno em arquivo ou commit.
 
 - Build: `npm run build` (gera `dist/`, sitemap, `feed.xml` e `llms.txt`).
-- Textos: `src/data/` (departamentos, matérias, sócios, etapas) e `src/lib/site.ts` (contatos).
+- Textos: `src/data/` (departamentos, matérias, sócios) e `src/lib/site.ts` (contatos).
 - Blog: um arquivo Markdown por publicação em `content/blog/`.
 
 ## Publicar no blog
@@ -20,7 +20,7 @@ Os sócios mandam a notícia, o artigo ou o link. O papel aqui é de editor e re
    resumo: Uma ou duas frases, até 160 caracteres
    tipo: noticia
    departamento: publico
-   assunto: Previdenciário
+   assunto: Direito Previdenciário
    data: 2027-01-05
    autor: Matheus Barbosa
    fonte: STJ
@@ -42,8 +42,9 @@ Corrigir publicação antiga: editar o arquivo e preencher `atualizado`. Não re
 - Evitar: "no cenário atual", "vale ressaltar", "é fundamental", "de forma estratégica", "soluções personalizadas", "segurança e celeridade", "descubra", "entenda tudo sobre".
 - Termo técnico é explicado na primeira vez que aparece.
 - Provimento 205/2021 da OAB: conteúdo informativo. Sem promessa ou resultado obtido, sem caso ou cliente do escritório, sem preço, "consulta gratuita", comparação com outros escritórios ou chamada para contratar.
-- O escritório se apresenta por departamentos (público, com Matheus Barbosa; privado, com Anthony Mortari), não por "áreas de atuação". Os endereços `/areas-de-atuacao/...` continuam só para não perder posição no Google.
+- O escritório se apresenta por departamentos (público, com Matheus Barbosa; privado, com Anthony Mortari), não por "áreas de atuação". Os endereços `/areas-de-atuacao/...` continuam para não perder posição no Google.
+- **Não redesenhar.** O layout atual foi escolhido pelos sócios, que rejeitaram um redesenho em dezembro de 2026. Mudar só o que for pedido, dentro do visual existente.
 
 ## Fotos
 
-Retratos 4:5 em `public/assets/`: `matheus.webp` e `anthony.webp`, cada um com cópia `.jpg` (dados estruturados). Aparecem na abertura, em Sócios e na página do departamento. Se a medida mudar, ajustar `width` e `height` nas páginas. Só recorte, luz e cor; não alterar rosto ou corpo.
+Retratos 4:5 em `public/assets/`: `matheus.webp` e `anthony.webp`, cada um com cópia `.jpg` (dados estruturados). Aparecem na página inicial e em Equipe. `equipe.webp` (os dois juntos) aparece em O Escritório. Se a medida mudar, ajustar `width` e `height` nas páginas. Só recorte, luz e cor; não alterar rosto ou corpo.

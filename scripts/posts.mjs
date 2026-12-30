@@ -51,7 +51,7 @@ export function parsePost(file) {
       excerpt: meta.resumo,
       kind: meta.tipo,
       department: meta.departamento,
-      subject: meta.assunto,
+      category: meta.assunto,
       date: meta.data,
       updated: meta.atualizado,
       author: meta.autor,

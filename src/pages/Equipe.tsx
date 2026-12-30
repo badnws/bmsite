@@ -1,35 +1,35 @@
-import { Link } from "react-router-dom";
 import { Page } from "@/components/motion/Page";
+import { Reveal } from "@/components/motion/Reveal";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContactBand } from "@/components/layout/ContactBand";
-import { departmentBySlug } from "@/data/departments";
+import { PortraitPlaceholder } from "@/components/PortraitPlaceholder";
 import { team } from "@/data/team";
-import { asset, cn } from "@/lib/utils";
+import { asset } from "@/lib/utils";
 
 export default function Equipe() {
   return (
-    <Page title="Advogados sócios" description="Matheus Barbosa (OAB/PR 132.397), à frente do departamento público, e Anthony Mortari (OAB/PR 130.304), à frente do departamento privado.">
-      <PageHeader title="Sócios" description="Cada sócio responde por um departamento e acompanha os casos dele, do primeiro atendimento ao fim do processo." />
-      <div className="container flex flex-col gap-20 pb-24 md:gap-28 md:pb-32">
-        {team.map((m, i) => {
-          const d = departmentBySlug(m.department);
-          return (
-            <section key={m.oab} className="grid gap-8 md:grid-cols-12 md:items-center md:gap-14">
-              <img src={asset(m.photo)} alt={m.name} width={550} height={687} decoding="async" className={cn("aspect-[4/5] w-full bg-navy-50 object-cover object-[center_20%] md:col-span-5", i % 2 && "md:order-2")} />
-              <div className="md:col-span-7">
-                <h2 className="font-serif text-[36px] leading-tight text-navy-950 md:text-[44px]">{m.name}</h2>
-                <p className="mt-2 text-sm tabular-nums text-navy-600">{m.oab}</p>
-                {m.bio.map((b) => (
-                  <p key={b} className="mt-5 max-w-[58ch] text-[17px] leading-relaxed text-navy-800">{b}</p>
+    <Page title="Advogados sócios" description="Matheus Barbosa (OAB/PR 132.397), especialista em Direito Público, e Anthony Mortari (OAB/PR 130.304), direito privado — sócios do Barbosa & Mortari Advogados." image="assets/equipe.jpg">
+      <PageHeader eyebrow="Equipe" title="Os sócios" description="Cada caso é conduzido pessoalmente pelos sócios do escritório." />
+      <section className="container grid gap-14 py-24 md:grid-cols-2 lg:gap-20">
+        {team.map((m, i) => (
+          <Reveal key={m.oab} delay={i * 0.08} className="grid gap-8 sm:grid-cols-[220px_1fr] md:grid-cols-1 lg:grid-cols-[240px_1fr]">
+            {m.photo ? <img src={asset(m.photo)} alt={m.name} width={550} height={687} decoding="async" className="aspect-[4/5] w-full object-cover object-[center_20%]" /> : <PortraitPlaceholder initials={m.initials} />}
+            <div className="flex flex-col gap-3 self-start">
+              <span className="text-[11px] font-semibold uppercase tracking-label text-gold-800">{m.role}</span>
+              <h2 className="font-display text-4xl font-medium leading-tight text-navy-950">{m.name}</h2>
+              <span className="text-xs font-semibold tracking-wide2 text-navy-700">{m.oab}</span>
+              {m.bio.map((b) => (
+                <p key={b} className="text-sm leading-relaxed text-muted-foreground first-of-type:pt-2">{b}</p>
+              ))}
+              <ul className="flex flex-wrap gap-2 pt-2">
+                {m.focus.map((f) => (
+                  <li key={f} className="rounded-sm border px-2.5 py-1 text-[11px] font-semibold uppercase tracking-wide2 text-navy-700">{f}</li>
                 ))}
-                <Link to={d.path} className="mt-7 inline-block text-[15px] text-navy-950 underline decoration-gold-500 decoration-1 underline-offset-[5px] hover:decoration-navy-950">
-                  Ver o {d.name.toLowerCase()}
-                </Link>
-              </div>
-            </section>
-          );
-        })}
-      </div>
+              </ul>
+            </div>
+          </Reveal>
+        ))}
+      </section>
       <ContactBand />
     </Page>
   );

@@ -1,13 +1,18 @@
+import {
+  BadgeCheck, Banknote, Briefcase, Building2, Coins, Gavel, Handshake, Landmark, Scale, ShieldCheck, Users,
+  type LucideIcon,
+} from "lucide-react";
 import type { DepartmentSlug } from "@/data/departments";
 
-/** Matérias de cada departamento, na ordem em que aparecem. `line`: página inicial. `summary` e `topics`: página do departamento. */
-export type Area = { slug: string; department: DepartmentSlug; title: string; line: string; summary: string; topics: string[] };
+/** `line`: texto de uma linha da página inicial. `summary` e `topics`: detalhamento em /areas-de-atuacao. */
+export type Area = { slug: string; department: DepartmentSlug; title: string; icon: LucideIcon; line: string; summary: string; topics: string[] };
 
 export const areas: Area[] = [
   {
     slug: "servidor-publico",
     department: "publico",
-    title: "Servidores e policiais militares",
+    title: "Servidor público e policial militar",
+    icon: BadgeCheck,
     line: "Aposentadoria no RPPS e na ParanaPrevidência, abono de permanência, pensão, isenções, gratificações e remoção.",
     summary: "Direitos previdenciários e funcionais de servidores estaduais e municipais e de policiais militares.",
     topics: [
@@ -16,14 +21,14 @@ export const areas: Area[] = [
       "Abono de permanência",
       "Pensão por morte",
       "Isenção de IR e de contribuição por doença grave",
-      "Gratificações",
-      "Remoção de servidor e de policial militar",
+      "Gratificações e remoção",
     ],
   },
   {
     slug: "precatorios-e-rpv",
     department: "publico",
     title: "Precatórios e RPVs",
+    icon: Coins,
     line: "Análise do crédito, avaliação de propostas e formalização da cessão, para quem vende e para quem compra.",
     summary: "Assessoria jurídica na cessão de precatórios e RPVs, para o credor que quer vender o crédito e para quem quer comprar com segurança.",
     topics: [
@@ -39,6 +44,7 @@ export const areas: Area[] = [
     slug: "direito-previdenciario",
     department: "publico",
     title: "Previdenciário",
+    icon: ShieldCheck,
     line: "Aposentadorias, revisões, auxílio-acidente, BPC/LOAS e pensões, no INSS e na Justiça.",
     summary: "Concessão, revisão e restabelecimento de benefícios do INSS, no requerimento administrativo e na Justiça, inclusive no Juizado Especial Federal.",
     topics: ["Aposentadoria por idade urbana e rural", "Revisão de aposentadoria", "Auxílio-acidente e ação acidentária", "Benefícios por incapacidade", "BPC/LOAS", "Pensão por morte"],
@@ -47,8 +53,9 @@ export const areas: Area[] = [
     slug: "direito-publico",
     department: "publico",
     title: "Direito público e administrativo",
+    icon: Landmark,
     line: "Licitações e contratos administrativos, improbidade, terceiro setor, saúde pública (SUS), processos administrativos e mandado de segurança.",
-    summary: "Licitações, contratos administrativos, defesa em ações de improbidade e responsabilidade do Estado. Também assessoria a associações e cooperativas.",
+    summary: "Atuação junto a entes e órgãos públicos, licitações, contratos administrativos e responsabilidade do Estado, com atuação no terceiro setor: associações e cooperativas.",
     topics: [
       "Licitações e contratos (Lei n.º 14.133/2021)",
       "Improbidade administrativa",
@@ -64,30 +71,25 @@ export const areas: Area[] = [
     slug: "criminal-e-transito",
     department: "publico",
     title: "Criminal e trânsito",
+    icon: Gavel,
     line: "Defesa em ações penais, suspensão da CNH e recursos de multas.",
     summary: "Defesa criminal e defesa administrativa e judicial em infrações de trânsito.",
     topics: ["Defesa em ações penais", "Suspensão do direito de dirigir", "Recursos de multas: defesa prévia, JARI e CETRAN"],
   },
   {
-    slug: "ambiental-e-eleitoral",
-    department: "publico",
-    title: "Ambiental e eleitoral",
-    line: "Defesa em autos de infração ambiental e assessoria a candidatos.",
-    summary: "Defesa em autos de infração e embargos ambientais, e assessoria jurídica a candidatos.",
-    topics: ["Auto de infração e embargo ambiental", "Registro de candidatura", "Propaganda eleitoral", "Prestação de contas de campanha"],
-  },
-  {
     slug: "familia-e-sucessoes",
     department: "privado",
     title: "Família e sucessões",
+    icon: Users,
     line: "Inventário judicial e em cartório, doações, planejamento patrimonial, divórcio, alimentos e partilha.",
-    summary: "Divórcio, guarda, alimentos, inventário e doações, por acordo ou na Justiça.",
+    summary: "Direito de família e sucessões, com atuação consultiva e contenciosa.",
     topics: ["Inventário judicial e extrajudicial", "Doação com reserva de usufruto", "ITCMD", "Divórcio, guarda e alimentos", "União estável e regime de bens", "Partilha de bens"],
   },
   {
     slug: "golpe-do-pix-e-fraudes-bancarias",
     department: "privado",
-    title: "Bancário e golpe do PIX",
+    title: "Golpe do PIX e fraudes bancárias",
+    icon: Banknote,
     line: "Responsabilidade de bancos e fintechs por golpe do PIX, falsa central, falso gerente e fraude em cartões. Também revisão de contratos bancários, cobranças e negativações indevidas.",
     summary: "Ações contra bancos e fintechs por fraudes e golpes, e defesa do consumidor nas relações bancárias e de consumo.",
     topics: [
@@ -105,6 +107,7 @@ export const areas: Area[] = [
     slug: "civel-e-recuperacao-de-credito",
     department: "privado",
     title: "Cível e recuperação de crédito",
+    icon: Scale,
     line: "Indenizações, ações de cobrança, execução de títulos e penhora de bens.",
     summary: "Responsabilidade civil, cobrança e execução, do ajuizamento ao recebimento.",
     topics: ["Indenizações", "Ações de cobrança", "Execução de título extrajudicial", "Penhora de salário e de bens", "Acidentes de trânsito"],
@@ -113,24 +116,27 @@ export const areas: Area[] = [
     slug: "empresas-e-contratos",
     department: "privado",
     title: "Empresas e contratos",
+    icon: Handshake,
     line: "Defesa cível de empresas, contratos empresariais e com fornecedores, distratos e consultoria preventiva.",
-    summary: "Defesa em processos cíveis e revisão de contratos antes da assinatura e na rescisão.",
+    summary: "Defesa e assessoria contratual para empresas, com foco na prevenção de litígios.",
     topics: ["Defesa em ações cíveis", "Contratos empresariais", "Contratos com fornecedores", "Prestação de serviços", "Distratos e rescisões", "Notificações extrajudiciais"],
   },
   {
     slug: "direito-trabalhista",
     department: "privado",
     title: "Trabalhista",
+    icon: Briefcase,
     line: "Reclamações trabalhistas, defesa de empresas com preposição em audiências, verbas rescisórias e acordos.",
-    summary: "Reclamações trabalhistas, defesa de empresas e acordos de rescisão.",
+    summary: "Atuação em reclamações trabalhistas e assessoria preventiva nas relações de trabalho.",
     topics: ["Reclamações trabalhistas", "Defesa de empresas e preposição em audiências", "Verbas rescisórias", "Horas extras e adicionais", "Acordos e rescisões"],
   },
   {
     slug: "condominios-e-imoveis",
     department: "privado",
     title: "Condomínios e imóveis",
+    icon: Building2,
     line: "Assessoria a síndicos e condomínios, cobrança condominial, locação, registro e regularização de imóveis.",
-    summary: "Assessoria a condomínios e síndicos, e compra, venda, locação e regularização de imóveis.",
+    summary: "Assessoria a condomínios e síndicos e segurança jurídica na compra, venda, locação e regularização de imóveis.",
     topics: [
       "Assessoria a síndicos e condomínios",
       "Cobrança de cotas condominiais",
@@ -143,5 +149,7 @@ export const areas: Area[] = [
   },
 ];
 
+/** Linha final da lista de áreas na página inicial. */
+export const otherAreas = "Também atuamos em direito ambiental e eleitoral.";
+
 export const areasOf = (department: DepartmentSlug) => areas.filter((a) => a.department === department);
-export const areaBySlug = (slug: string) => areas.find((a) => a.slug === slug);

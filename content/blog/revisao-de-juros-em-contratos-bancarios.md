@@ -3,7 +3,7 @@ titulo: Revisão de juros em contratos bancários: quando ela é possível
 resumo: Taxas acima de 12% ao ano não são abusivas por si sós, mas em certos casos a revisão judicial é cabível. Veja os critérios dos tribunais.
 tipo: artigo
 departamento: privado
-assunto: Bancário
+assunto: Direito Bancário
 data: 2026-09-15
 autor: Anthony Mortari
 ---
