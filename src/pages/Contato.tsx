@@ -17,8 +17,8 @@ export default function Contato() {
   return (
     <Page title="Contato" description="Fale com o Barbosa & Mortari Advogados: e-mail, WhatsApp e endereço na Rua Pernambuco, 390, sala 407, Centro, Londrina/PR.">
       <PageHeader eyebrow="Contato" title="Fale com o escritório" description="Atendimento direto com os sócios, com sigilo e objetividade." />
-      <section className="container grid gap-12 py-20 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
-        <Reveal className="flex flex-col">
+      <section className="container grid gap-10 py-12 md:py-14 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+        <Reveal className="flex min-w-0 flex-col">
           <Eyebrow>Atendimento</Eyebrow>
           <ul className="mt-8 flex flex-col divide-y border-y">
             {items.map((it) => (
@@ -29,7 +29,7 @@ export default function Contato() {
                   </span>
                   <span className="flex min-w-0 flex-col gap-1">
                     <span className="text-[11px] font-semibold uppercase tracking-label text-gold-800">{it.label}</span>
-                    <span className="break-words font-display text-2xl leading-tight text-navy-950 transition-colors group-hover:text-gold-800 md:text-[28px]">{it.value}</span>
+                    <span className="break-words font-display text-[21px] sm:text-2xl leading-tight text-navy-950 transition-colors group-hover:text-gold-800 md:text-[28px]">{it.value}</span>
                     {it.sub && <span className="text-sm text-muted-foreground">{it.sub}</span>}
                   </span>
                 </a>

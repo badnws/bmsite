@@ -76,7 +76,7 @@ export default function BlogPost() {
     >
       <article>
         <header className="bg-paper">
-          <div className="container max-w-3xl py-16 md:py-20">
+          <div className="container max-w-3xl py-10 md:py-12">
             <nav aria-label="Trilha" className="flex items-center gap-2 text-[11px] font-semibold uppercase tracking-wide2 text-muted-foreground">
               <Link to="/blog" className="hover:text-navy-950">Blog</Link>
               <span aria-hidden>/</span>
@@ -95,7 +95,7 @@ export default function BlogPost() {
           </div>
           <GoldBar className="h-px bg-gold-500 bg-none" />
         </header>
-        <Reveal className="container max-w-3xl py-16">
+        <Reveal className="container max-w-3xl py-10">
           {post.image && <img src={asset(post.image)} alt={post.imageAlt ?? ""} decoding="async" className="mb-10 w-full" />}
           <PostBody key={post.slug} slug={post.slug} />
           {post.source && (
@@ -104,11 +104,11 @@ export default function BlogPost() {
               {post.sourceUrl ? <a href={post.sourceUrl} target="_blank" rel="noreferrer" className="font-medium text-navy-700 underline decoration-gold-500 underline-offset-4 hover:text-gold-800">{post.source}</a> : post.source}
             </p>
           )}
-          <aside className="mt-14 rounded-sm border bg-paper p-6 text-sm leading-relaxed text-muted-foreground">
+          <aside className="mt-10 rounded-sm border bg-paper p-6 text-sm leading-relaxed text-muted-foreground">
             Este conteúdo tem caráter exclusivamente informativo e não substitui a consulta a um advogado. Para análise do seu caso,{" "}
             <Link to="/contato" className="font-medium text-navy-700 underline decoration-gold-500 underline-offset-4 hover:text-gold-800">entre em contato</Link>.
           </aside>
-          <Button asChild variant="ghost" className="mt-10 -ml-4">
+          <Button asChild variant="ghost" className="mt-6 -ml-4">
             <Link to="/blog">
               <ArrowLeft /> Voltar ao blog
             </Link>
@@ -117,9 +117,9 @@ export default function BlogPost() {
       </article>
       {related.length > 0 && (
         <section className="border-t bg-paper">
-          <div className="container py-20">
+          <div className="container py-12">
             <h2 className="font-display text-3xl font-medium text-navy-950">Leia também</h2>
-            <div className="mt-10 grid gap-6 md:grid-cols-2">
+            <div className="mt-6 grid gap-6 md:grid-cols-2">
               {related.map((p) => (
                 <PostCard key={p.slug} post={p} />
               ))}

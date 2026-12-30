@@ -16,7 +16,7 @@ const textLink = "underline decoration-gold-500 decoration-1 underline-offset-[5
 function Section({ id, title, children, className }: { id: string; title: string; children: ReactNode; className?: string }) {
   return (
     <section id={id} aria-labelledby={id + "-titulo"} className={cn("scroll-mt-[72px]", className)}>
-      <div className="container grid gap-8 py-20 md:grid-cols-12 md:gap-10 md:py-28">
+      <div className="container grid gap-6 py-11 md:grid-cols-12 md:gap-10 md:py-14">
         <h2 id={id + "-titulo"} className="font-serif text-[32px] leading-tight text-navy-950 md:col-span-4 md:text-[38px]">
           {title}
         </h2>
@@ -71,19 +71,19 @@ export default function Index() {
       </section>
 
       <Section id="areas" title="Departamentos">
-        <div className="grid gap-x-12 gap-y-14 sm:grid-cols-2">
+        <div className="grid gap-x-12 gap-y-10 sm:grid-cols-2">
           {departments.map((d) => (
             <div key={d.slug}>
               <h3 className="font-serif text-[28px] leading-tight text-navy-950">{d.name}</h3>
-              <p className="mb-6 mt-1 text-sm text-navy-600">À frente: {d.lead}</p>
+              <p className="mb-4 mt-1 text-sm text-navy-600">À frente: {d.lead}</p>
               <ul>
                 {areasOf(d.slug).map((a) => (
-                  <li key={a.slug} className="border-t border-navy-200 py-6">
+                  <li key={a.slug} className="border-t border-navy-200 py-4">
                     <Link to={areaPageBySlug(a.slug) ? "/areas-de-atuacao/" + a.slug : "/areas-de-atuacao#" + a.slug} className="group block">
                       <h4 className="font-serif text-[23px] leading-snug text-navy-950 group-hover:underline group-hover:decoration-gold-500 group-hover:decoration-1 group-hover:underline-offset-[5px]">
                         {a.title}
                       </h4>
-                      <p className="mt-2 text-[15px] leading-relaxed text-navy-600">{a.line}</p>
+                      <p className="mt-1 text-[15px] leading-relaxed text-navy-600">{a.line}</p>
                     </Link>
                   </li>
                 ))}
@@ -91,7 +91,7 @@ export default function Index() {
             </div>
           ))}
         </div>
-        <p className="mt-6 border-t border-navy-200 pt-6 text-[15px] text-navy-700">{otherAreas}</p>
+        <p className="mt-2 border-t border-navy-200 pt-4 text-[15px] text-navy-700">{otherAreas}</p>
       </Section>
 
       <Section id="escritorio" title="O escritório" className="bg-navy-50">
@@ -99,7 +99,7 @@ export default function Index() {
           Fundado por Matheus Barbosa e Anthony Mortari, formados em Direito pela Universidade Estadual de Londrina. O escritório atua na Justiça
           Estadual, na Justiça Federal e na Justiça do Trabalho, e em órgãos como INSS, ParanaPrevidência e DETRAN/PR.
         </p>
-        <dl className="mt-12 grid gap-x-10 gap-y-8 sm:grid-cols-3">
+        <dl className="mt-7 grid gap-x-10 gap-y-6 sm:grid-cols-3">
           {[
             ["Clientes", "Pessoas físicas, servidores públicos, empresas, condomínios, associações e entes públicos."],
             ["Atendimento", "Presencial em Londrina e on-line para clientes de outras cidades."],
@@ -114,7 +114,7 @@ export default function Index() {
       </Section>
 
       <Section id="socios" title="Sócios">
-        <div className="grid gap-14 sm:grid-cols-2 sm:gap-10">
+        <div className="grid gap-10 sm:grid-cols-2">
           {team.map((m) => (
             <article key={m.oab} className="flex flex-col">
               {m.photo && (
@@ -132,7 +132,7 @@ export default function Index() {
       <Section id="artigos" title="Artigos" className="border-t border-navy-100">
         <ul>
           {posts.slice(0, 3).map((p) => (
-            <li key={p.slug} className="grid gap-1 border-t border-navy-200 py-6 sm:grid-cols-[180px_1fr] sm:gap-8">
+            <li key={p.slug} className="grid gap-1 border-t border-navy-200 py-4 sm:grid-cols-[180px_1fr] sm:gap-8">
               <time dateTime={p.date} className="whitespace-nowrap pt-1 text-sm tabular-nums text-navy-600">
                 {formatDate(p.date)}
               </time>
@@ -145,36 +145,34 @@ export default function Index() {
             </li>
           ))}
         </ul>
-        <Link to="/blog" className={cn("mt-8 inline-block text-[15px] text-navy-950", textLink)}>
+        <Link to="/blog" className={cn("mt-4 inline-block text-[15px] text-navy-950", textLink)}>
           Todos os artigos
         </Link>
       </Section>
 
       <section id="contato" aria-labelledby="contato-titulo" className="scroll-mt-[72px] bg-navy-950 text-navy-200">
-        <div className="container grid gap-10 py-20 md:grid-cols-12 md:py-28">
-          <div className="md:col-span-4">
-            <h2 id="contato-titulo" className="font-serif text-[32px] leading-tight text-silver md:text-[38px]">
-              Contato
-            </h2>
-          </div>
-          <div className="grid gap-x-10 gap-y-10 sm:grid-cols-2 md:col-span-8">
-            <div className="flex flex-col gap-4">
+        {/* Título, dados e mapa na mesma linha, para o bloco ficar baixo. */}
+        <div className="container grid gap-x-10 gap-y-7 py-11 sm:grid-cols-2 md:py-12 lg:grid-cols-12">
+          <h2 id="contato-titulo" className="font-serif text-[32px] leading-tight text-silver sm:col-span-2 md:text-[38px] lg:col-span-4">
+            Contato
+          </h2>
+          <div className="flex flex-col gap-6 lg:col-span-4">
+            <div className="flex flex-col gap-3">
               <h3 className="text-sm font-semibold text-silver">Telefone e WhatsApp</h3>
               <a href={phone.href} className="font-serif text-[30px] leading-none tabular-nums text-silver hover:text-gold-200">
                 {phone.label}
               </a>
-              <Button asChild variant="accent" className="mt-2 self-start">
+              <Button asChild variant="accent" className="mt-1 self-start">
                 <a href={site.whatsapp} target="_blank" rel="noreferrer">Falar pelo WhatsApp</a>
               </Button>
             </div>
-            <div className="flex flex-col gap-8">
-              <div className="flex flex-col gap-2">
+              <div className="flex flex-col gap-1.5">
                 <h3 className="text-sm font-semibold text-silver">E-mail</h3>
                 <a href={"mailto:" + site.email} className="text-[15px] hover:text-silver">
                   {site.email}
                 </a>
               </div>
-              <address className="flex flex-col gap-2 not-italic">
+              <address className="flex flex-col gap-1.5 not-italic">
                 <h3 className="text-sm font-semibold text-silver">Endereço</h3>
                 <span className="text-[15px] leading-relaxed">
                   Rua Pernambuco, 390, sala 407, Centro
@@ -185,15 +183,14 @@ export default function Index() {
                   Abrir no Google Maps
                 </a>
               </address>
-            </div>
+          </div>
             <iframe
               title="Mapa: Barbosa & Mortari Advogados, Rua Pernambuco, 390, Centro, Londrina/PR"
               src="https://www.google.com/maps?q=Barbosa+e+Mortari+Advogados,+Rua+Pernambuco,+390,+Londrina+-+PR&ll=-23.3113718,-51.162987&z=17&output=embed"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              className="h-72 w-full border-0 bg-navy-900 grayscale-[0.6] sm:col-span-2"
+              className="h-56 w-full sm:h-full sm:min-h-56 lg:col-span-4 border-0 bg-navy-900 grayscale-[0.6]"
             />
-          </div>
         </div>
       </section>
     </Page>

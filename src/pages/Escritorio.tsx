@@ -15,7 +15,7 @@ export default function Escritorio() {
         title="Advocacia estratégica e especializada"
         description="Sediado em Londrina/PR, o Barbosa & Mortari Advogados atua de forma consultiva e contenciosa para pessoas físicas, empresas, condomínios e entes públicos."
       />
-      <section className="container grid gap-16 py-24 lg:grid-cols-[1.1fr_1fr]">
+      <section className="container grid gap-10 py-12 md:py-14 lg:gap-16 lg:grid-cols-[1.1fr_1fr]">
         <Reveal className="flex flex-col gap-6 text-[15px] leading-[1.8] text-foreground/90">
           <Eyebrow>Quem somos</Eyebrow>
           <h2 className="font-display text-4xl font-medium leading-tight text-navy-950 md:text-5xl">Personalidade e, ao mesmo tempo, sobriedade.</h2>
@@ -32,7 +32,7 @@ export default function Escritorio() {
         </Reveal>
       </section>
       <section className="border-t bg-background">
-        <div className="container grid gap-12 py-20 md:grid-cols-3">
+        <div className="container grid gap-8 py-10 md:py-12 md:grid-cols-3">
           {pillars.map((p, i) => (
             <Reveal key={p.title} delay={i * 0.06} className="flex flex-col gap-3">
               <RomanHeading n={i + 1} title={p.title} />

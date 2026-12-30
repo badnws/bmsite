@@ -10,7 +10,7 @@ export default function Equipe() {
   return (
     <Page title="Advogados sócios" description="Matheus Barbosa (OAB/PR 132.397), especialista em Direito Público, e Anthony Mortari (OAB/PR 130.304), direito privado — sócios do Barbosa & Mortari Advogados." image="assets/equipe.jpg">
       <PageHeader eyebrow="Equipe" title="Os sócios" description="Cada caso é conduzido pessoalmente pelos sócios do escritório." />
-      <section className="container grid gap-14 py-24 md:grid-cols-2 lg:gap-20">
+      <section className="container grid gap-12 py-12 md:py-14 md:grid-cols-2 lg:gap-20">
         {team.map((m, i) => (
           <Reveal key={m.oab} delay={i * 0.08} className="grid gap-8 sm:grid-cols-[220px_1fr] md:grid-cols-1 lg:grid-cols-[240px_1fr]">
             {m.photo ? <img src={asset(m.photo)} alt={m.name} width={550} height={687} decoding="async" className="aspect-[4/5] w-full object-cover object-[center_20%]" /> : <PortraitPlaceholder initials={m.initials} />}

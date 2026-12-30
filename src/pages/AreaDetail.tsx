@@ -55,7 +55,7 @@ export default function AreaDetail() {
         },
       ]}
     >
-      <article className="container max-w-[760px] pb-24 pt-12 md:pt-16">
+      <article className="container max-w-[760px] pb-14 pt-8 md:pt-10">
         <nav aria-label="Trilha de navegação" className="text-sm text-navy-600">
           <Link to="/" className="hover:text-navy-950">Início</Link>
           <span aria-hidden className="mx-2 text-navy-300">/</span>
@@ -73,7 +73,7 @@ export default function AreaDetail() {
         {page.sections.map((s) => {
           const ListTag = s.ordered ? "ol" : "ul";
           return (
-            <section key={s.heading} className="mt-16">
+            <section key={s.heading} className="mt-10">
               <h2 className="font-serif text-[30px] leading-tight text-navy-950">{s.heading}</h2>
               {s.paragraphs?.map((p) => (
                 <p key={p} className="mt-4 text-[17px] leading-relaxed text-navy-800">{p}</p>
@@ -92,7 +92,7 @@ export default function AreaDetail() {
           );
         })}
 
-        <section className="mt-16" aria-labelledby="perguntas">
+        <section className="mt-10" aria-labelledby="perguntas">
           <h2 id="perguntas" className="font-serif text-[30px] leading-tight text-navy-950">Perguntas frequentes</h2>
           <div className="mt-4">
             {page.faq.map((f) => (
@@ -118,7 +118,7 @@ export default function AreaDetail() {
           </section>
         )}
 
-        <section className="mt-12 border-t border-navy-200 pt-8">
+        <section className="mt-8 border-t border-navy-200 pt-6">
           <p className="text-[17px] text-navy-800">Para falar com os sócios sobre o seu caso:</p>
           <Button asChild size="lg" variant="accent" className="mt-4">
             <a href={site.whatsapp} target="_blank" rel="noreferrer">Falar pelo WhatsApp</a>

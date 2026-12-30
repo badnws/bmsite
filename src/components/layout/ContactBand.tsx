@@ -7,7 +7,7 @@ import { site } from "@/lib/site";
 export function ContactBand() {
   return (
     <section className="bg-paper">
-      <Reveal className="container flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center md:py-20">
+      <Reveal className="container flex flex-col items-start justify-between gap-6 py-10 md:flex-row md:items-center md:py-11">
         <div className="flex max-w-xl flex-col gap-3">
           <h2 className="font-display text-4xl font-medium leading-tight text-navy-950">Precisa de orientação jurídica?</h2>
           <p className="text-[15px] leading-relaxed text-muted-foreground">Converse diretamente com os sócios e receba uma análise técnica do seu caso.</p>

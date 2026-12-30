@@ -46,7 +46,7 @@ export default function Blog() {
   return (
     <Page title="Blog" description="Artigos informativos do Barbosa & Mortari Advogados sobre direito público, bancário, imobiliário, condominial e outras áreas.">
       <PageHeader eyebrow="Blog" title="Artigos e análises jurídicas" description="Conteúdo de caráter informativo sobre temas da nossa atuação. Não substitui a consulta a um advogado." />
-      <section className="container py-14 md:py-20">
+      <section className="container py-10 md:py-12">
         <div className="flex flex-col gap-5 border-b pb-8 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex flex-wrap gap-2" role="group" aria-label="Filtrar por categoria">
             <button type="button" className={chip(!category)} onClick={() => pick()}>Todos</button>
@@ -62,7 +62,7 @@ export default function Blog() {
             <Input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Buscar artigos" className="pl-10" />
           </label>
         </div>
-        <div className="mt-10 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-7 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {isLoading
             ? Array.from({ length: 3 }).map((_, i) => <PostCardSkeleton key={i} />)
             : list.slice(0, shown).map((p, i) => (

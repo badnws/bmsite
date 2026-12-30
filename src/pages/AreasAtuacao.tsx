@@ -15,14 +15,14 @@ export default function AreasAtuacao() {
         title="Departamento público e departamento privado"
         description="Matheus Barbosa está à frente do departamento público, e Anthony Mortari, do departamento privado."
       />
-      <section className="container py-12 md:py-16">
+      <section className="container py-6 md:py-8">
         {departments.map((d) => (
-          <div key={d.slug} id={"departamento-" + d.slug} className="scroll-mt-28 py-8">
+          <div key={d.slug} id={"departamento-" + d.slug} className="scroll-mt-28 py-5">
             <h2 className="font-display text-5xl font-medium leading-tight text-navy-950">{d.name}</h2>
             <p className="mt-2 text-[15px] text-muted-foreground">À frente: {d.lead}</p>
             {areasOf(d.slug).map((a) => (
               <Reveal key={a.slug}>
-                <article id={a.slug} className="grid scroll-mt-28 gap-8 border-b py-12 last:border-b-0 md:grid-cols-[1fr_1fr] md:gap-16">
+                <article id={a.slug} className="grid scroll-mt-28 gap-8 border-b py-7 last:border-b-0 md:grid-cols-[1fr_1fr] md:gap-16">
                   <div className="flex gap-6">
                     <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-sm bg-navy-950">
                       <a.icon className="h-6 w-6 text-gold-300" strokeWidth={1.5} />
