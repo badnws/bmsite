@@ -32,7 +32,7 @@ Os sócios mandam a notícia, o artigo ou o link. O papel aqui é de editor e re
 
    `tipo`: `artigo` ou `noticia`. `departamento`: `publico` ou `privado`. `autor`: `Matheus Barbosa` (público), `Anthony Mortari` (privado) ou `Barbosa & Mortari Advogados`. Opcionais: `atualizado`, `fonte`, `fonte_url`, `imagem` (caminho em `public/`, ex.: `assets/blog/x.webp`) e `imagem_descricao`.
 4. **Conferir** com `npm run build`. Cabeçalho errado interrompe o build.
-5. **Publicar**: commit só da publicação e push na `main`. Depois abrir `https://barbosamortari.com.br/blog/<endereco>` e informar o link. O cabeçalho `last-modified` do site muda a cada deploy (envio sem arquivo alterado não muda nada). Se não der para abrir o site, dizer que o envio foi feito e que a página no ar não foi conferida.
+5. **Publicar**: commit só da publicação e push na `main`. Depois abrir `https://barbosamortari.com.br/blog/<endereco>` e informar o link. O push na `main` dispara o deploy sozinho (webhook do GitHub para a Coolify, cerca de 1 minuto). Conferir pelo conteúdo novo na página, não pelo `last-modified`, que não muda quando o site gerado sai igual. Se não der para abrir o site, dizer que o envio foi feito e que a página no ar não foi conferida.
 
 Corrigir publicação antiga: editar o arquivo e preencher `atualizado`. Não renomear arquivo publicado, porque o nome é o endereço.
 
