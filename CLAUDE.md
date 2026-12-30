@@ -8,7 +8,9 @@ Site estático (Vite + React, pré-renderizado) de barbosamortari.com.br. A bran
 
 ## Publicar no blog
 
-Os sócios mandam a notícia, o artigo ou o link. O papel aqui é de editor e revisor. Decisão deles: publicação de blog vai direto para o ar, sem pedir confirmação. Isso vale só para publicações do blog; mudança de design ou de outras páginas é mostrada antes.
+**NUNCA fazer deploy sem aprovação.** Regra do sócio (dezembro de 2026), para artigo e para qualquer alteração: mostrar o resultado pronto, perguntar se aprova e só então enviar para a `main`. Todo push na `main` publica o site, inclusive o que muda só documentação. Até a aprovação, trabalhar em outra branch. A aprovação vale só para o que foi mostrado; se mudar algo depois, perguntar de novo.
+
+Os sócios mandam a notícia, o artigo ou o link. O papel aqui é de editor e revisor.
 
 1. **Revisar o texto.** Corrigir português e clareza sem mudar o que o autor sustenta. Conferir na fonte oficial toda lei, súmula, tema e decisão citada: número, órgão, data e o que foi decidido. O que não puder ser confirmado sai do texto, e o autor é avisado. Se o erro mudar a conclusão do texto, não publicar: perguntar.
 2. **Não copiar.** Notícia de outro veículo é reescrita com palavras próprias, com `fonte` e `fonte_url`, dizendo o que muda para o leitor.
@@ -32,7 +34,8 @@ Os sócios mandam a notícia, o artigo ou o link. O papel aqui é de editor e re
 
    `tipo`: `artigo` ou `noticia`. `departamento`: `publico` ou `privado`. `autor`: `Matheus Barbosa` (público), `Anthony Mortari` (privado) ou `Barbosa & Mortari Advogados`. Opcionais: `atualizado`, `fonte`, `fonte_url`, `imagem` (caminho em `public/`, ex.: `assets/blog/x.webp`) e `imagem_descricao`.
 4. **Conferir** com `npm run build`. Cabeçalho errado interrompe o build.
-5. **Publicar**: commit só da publicação e push na `main`. Depois abrir `https://barbosamortari.com.br/blog/<endereco>` e informar o link. O push na `main` dispara o deploy sozinho (webhook do GitHub para a Coolify, cerca de 1 minuto). Conferir pelo conteúdo novo na página, não pelo `last-modified`, que não muda quando o site gerado sai igual. Se não der para abrir o site, dizer que o envio foi feito e que a página no ar não foi conferida.
+5. **Pedir aprovação**: mostrar o texto completo e a imagem da página, com os pontos que não foi possível conferir, e perguntar se pode publicar.
+6. **Publicar, só depois do sim**: commit só da publicação e push na `main`. Depois abrir `https://barbosamortari.com.br/blog/<endereco>` e informar o link. O push na `main` dispara o deploy sozinho (webhook do GitHub para a Coolify, cerca de 1 minuto). Conferir pelo conteúdo novo na página, não pelo `last-modified`, que não muda quando o site gerado sai igual. Se não der para abrir o site, dizer que o envio foi feito e que a página no ar não foi conferida.
 
 Corrigir publicação antiga: editar o arquivo e preencher `atualizado`. Não renomear arquivo publicado, porque o nome é o endereço.
 
