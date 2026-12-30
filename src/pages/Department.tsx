@@ -9,7 +9,7 @@ import { departmentBySlug, departments, type DepartmentSlug } from "@/data/depar
 import { memberByName } from "@/data/team";
 import { posts } from "@/lib/posts";
 import { site } from "@/lib/site";
-import { asset, photoSrcSet } from "@/lib/utils";
+import { asset } from "@/lib/utils";
 
 const link = "underline decoration-gold-500 decoration-1 underline-offset-[5px] transition-colors hover:decoration-navy-950";
 
@@ -58,7 +58,7 @@ export default function Department({ slug }: { slug: DepartmentSlug }) {
             </Button>
           </div>
           <figure className="flex flex-col md:col-span-5 md:pt-16">
-            <img src={asset(lead.photo)} srcSet={photoSrcSet(lead.photo)} sizes="(min-width: 768px) 42vw, 100vw" alt={lead.name} width={600} height={750} decoding="async" className="aspect-[4/5] w-full object-cover object-[center_20%] md:aspect-auto md:min-h-0 md:flex-1 md:basis-[440px]" />
+            <img src={asset(lead.photo)} alt={lead.name} width={550} height={687} decoding="async" className="aspect-[4/5] w-full object-cover object-[center_20%] md:aspect-auto md:min-h-0 md:flex-1 md:basis-[440px]" />
             <figcaption className="py-5 text-[15px] leading-relaxed text-navy-700">
               <Link to="/equipe" className={"font-semibold text-navy-950 " + link}>{lead.name}</Link>, sócio à frente do departamento
               <span className="block text-sm tabular-nums text-navy-600">{lead.oab}</span>

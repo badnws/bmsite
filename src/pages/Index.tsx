@@ -10,7 +10,7 @@ import { departmentBySlug, departments } from "@/data/departments";
 import { team } from "@/data/team";
 import { posts } from "@/lib/posts";
 import { site } from "@/lib/site";
-import { asset, cn, photoSrcSet } from "@/lib/utils";
+import { asset, cn } from "@/lib/utils";
 
 const textLink = "underline decoration-gold-500 decoration-1 underline-offset-[5px] transition-colors";
 const h2 = "font-serif text-[34px] leading-tight md:text-[44px]";
@@ -28,11 +28,12 @@ function Section({ id, title, children, className }: { id: string; title: string
 
 export default function Index() {
   return (
-    <Page preload={[{ href: "/assets/equipe.webp" }]}>
-      {/* Abertura: título sobre azul-marinho e os sócios em foto aberta, até a borda da tela. */}
-      <section className="bg-navy-950 lg:grid lg:min-h-[min(calc(100svh-72px),780px)] lg:grid-cols-[1fr_42%]">
-        <div className="flex flex-col justify-center px-6 py-16 lg:py-20 lg:pl-[max(2.5rem,calc((100vw-1240px)/2+2.5rem))] lg:pr-14">
-          <h1 className="max-w-[13ch] font-serif text-[42px] leading-[1.06] text-white sm:text-[58px] xl:text-[70px]">
+    <Page preload={team.map((m) => ({ href: "/" + m.photo }))}>
+      {/* Abertura: título sobre azul-marinho e os dois sócios, cada um com seu departamento. */}
+      <section className="bg-navy-950">
+        <div className="container grid gap-12 py-14 md:py-20 lg:min-h-[min(calc(100svh-72px),760px)] lg:grid-cols-2 lg:items-center lg:gap-14">
+        <div>
+          <h1 className="max-w-[13ch] font-serif text-[42px] leading-[1.06] text-white sm:text-[58px] xl:text-[68px]">
             Advocacia e consultoria jurídica em Londrina/PR
           </h1>
           <p className="mt-7 max-w-[46ch] text-[17px] leading-relaxed text-navy-100">
@@ -45,8 +46,18 @@ export default function Index() {
             <Link to="/#departamentos" className={cn("text-[15px] text-white hover:decoration-white", textLink)}>Ver os departamentos</Link>
           </div>
         </div>
-        <div className="relative aspect-[4/5] sm:aspect-[4/3] lg:aspect-auto">
-          <img src={asset("assets/equipe.webp")} alt="Anthony Mortari, sentado, e Matheus Barbosa, em pé, no escritório" width={746} height={987} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover object-[center_25%]" />
+        <div className="grid grid-cols-2 gap-3 sm:gap-5">
+          {team.map((m) => {
+            const d = departmentBySlug(m.department);
+            return (
+              <Link key={m.oab} to={d.path} className="group block">
+                <img src={asset(m.photo)} alt="" width={550} height={687} fetchPriority="high" decoding="async" className="aspect-[4/5] w-full object-cover object-top" />
+                <span className="mt-4 block font-serif text-[20px] leading-tight text-white group-hover:underline group-hover:decoration-gold-500 group-hover:decoration-1 group-hover:underline-offset-[5px] sm:text-[24px]">{m.name}</span>
+                <span className="mt-1 block text-[13px] leading-snug text-navy-200 sm:text-[15px]">{d.name}</span>
+              </Link>
+            );
+          })}
+        </div>
         </div>
       </section>
 
@@ -124,7 +135,7 @@ export default function Index() {
             const d = departmentBySlug(m.department);
             return (
               <article key={m.oab}>
-                <img src={asset(m.photo)} srcSet={photoSrcSet(m.photo)} sizes="(min-width: 640px) 50vw, 100vw" alt={m.name} width={600} height={750} loading="lazy" decoding="async" className="aspect-[4/5] w-full bg-navy-50 object-cover object-[center_20%]" />
+                <img src={asset(m.photo)} alt={m.name} width={550} height={687} loading="lazy" decoding="async" className="aspect-[4/5] w-full bg-navy-50 object-cover object-[center_20%]" />
                 <h3 className="mt-6 font-serif text-[30px] leading-tight text-navy-950">{m.name}</h3>
                 <p className="mt-1.5 text-sm tabular-nums text-navy-600">{d.name}, {m.oab}</p>
                 <p className="mt-4 max-w-[52ch] text-[16px] leading-relaxed text-navy-800">{m.short}</p>

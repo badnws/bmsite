@@ -46,4 +46,4 @@ Corrigir publicação antiga: editar o arquivo e preencher `atualizado`. Não re
 
 ## Fotos
 
-Substituir em `public/assets/`: `matheus.jpg` e `anthony.jpg` (retratos 4:5) com as versões `-600`, `-720` e `-880` em WebP (o número é a largura), e `equipe.jpg` com `equipe.webp` (os dois juntos, na abertura da página inicial). Ajustar `width` e `height` em `Index.tsx` se a proporção mudar. Só recorte, luz e cor; não alterar rosto ou corpo.
+Retratos 4:5 em `public/assets/`: `matheus.webp` e `anthony.webp`, cada um com cópia `.jpg` (dados estruturados). Aparecem na abertura, em Sócios e na página do departamento. Se a medida mudar, ajustar `width` e `height` nas páginas. Só recorte, luz e cor; não alterar rosto ou corpo.
