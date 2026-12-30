@@ -12,7 +12,6 @@ export default {
     container: { center: true, padding: { DEFAULT: "1.5rem", lg: "2.5rem" }, screens: { "2xl": "1240px" } },
     extend: {
       fontFamily: {
-        display: ['"Cormorant Garamond"', "Garamond", '"Times New Roman"', "serif"],
         sans: ["Montserrat", '"Helvetica Neue"', "Arial", "sans-serif"],
         // TeX Gyre Pagella: desenho de Palatino com licença livre para web (GUST). Palatino Linotype não pode ser hospedada sem licença de webfont.
         serif: ['"TeX Gyre Pagella"', '"Palatino Linotype"', '"Book Antiqua"', "Palatino", "Georgia", "serif"],
@@ -27,7 +26,7 @@ export default {
         accent: { DEFAULT: hsl("accent"), foreground: hsl("accent-foreground") },
         popover: { DEFAULT: hsl("popover"), foreground: hsl("popover-foreground") },
         card: { DEFAULT: hsl("card"), foreground: hsl("card-foreground") },
-        navy: { 50: "#F3F4F8", 100: "#E4E6EE", 200: "#C5C8D8", 400: "#6E769C", 600: "#333D6B", 700: "#1F2750", 800: "#141A3A", 850: "#081933", 900: "#0A0A3E", 950: "#080B21" },
+        navy: { 50: "#F3F4F8", 100: "#E4E6EE", 200: "#C5C8D8", 300: "#9AA0BC", 400: "#6E769C", 500: "#4F5984", 600: "#333D6B", 700: "#1F2750", 800: "#141A3A", 850: "#081933", 900: "#0A0A3E", 950: "#080B21" },
         gold: { 50: "#F8EDD4", 100: "#F2E5C8", 200: "#EBD5AC", 300: "#E2CBA3", 400: "#CDAF7A", 500: "#C4A671", 600: "#B28F5A", 700: "#A0824B", 800: "#82632B", 900: "#7C5D25" },
         ink: "#03051C", silver: "#DCDCDF", paper: "#FBFAF7",
       },

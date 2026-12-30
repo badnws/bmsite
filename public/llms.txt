@@ -12,20 +12,23 @@ Conteúdo de caráter informativo, nos termos do Provimento n.º 205/2021 do Con
 - WhatsApp: https://wa.me/5543988323233
 - Atendimento presencial em Londrina e on-line para clientes de outras cidades.
 
-## Áreas de atuação
+## Departamento público (à frente: Matheus Barbosa)
 
-- **Direito público e administrativo**: licitações e contratos administrativos (Lei n.º 14.133/2021), improbidade administrativa, responsabilidade civil do Estado, saúde pública (SUS), terceiro setor (associações e cooperativas), processos administrativos disciplinares, autos de infração, licenças e autorizações e mandado de segurança.
+- **Servidores e policiais militares**: aposentadoria no regime próprio (RPPS) e na ParanaPrevidência, abono de permanência, pensão por morte, isenção de imposto de renda e de contribuição previdenciária por doença grave, gratificações e remoção (inclusive de policial militar).
 - **Precatórios e RPVs**: assessoria na cessão de precatórios e RPVs, para quem quer vender o crédito e para quem quer comprar. Análise do crédito (natureza alimentar ou comum, ente devedor, posição na fila, valor atualizado e descontos), comparação de propostas e explicação do deságio, contrato e escritura de cessão, comunicação ao tribunal e ao ente devedor, due diligence para o comprador e crédito de pessoa falecida (inventário e habilitação de herdeiros).
-- **Servidor público**: aposentadoria no regime próprio (RPPS) e na ParanaPrevidência, abono de permanência, pensão por morte, isenção de imposto de renda e de contribuição previdenciária por doença grave, gratificações e remoção.
 - **Previdenciário (INSS)**: aposentadoria por idade urbana e rural, revisão de aposentadoria, auxílio-acidente, ação acidentária, benefícios por incapacidade, BPC/LOAS e pensão por morte, no requerimento administrativo e na Justiça, inclusive no Juizado Especial Federal.
+- **Direito público e administrativo**: licitações e contratos administrativos (Lei n.º 14.133/2021), improbidade administrativa, responsabilidade civil do Estado, saúde pública (SUS), terceiro setor (associações e cooperativas), processos administrativos disciplinares, autos de infração, licenças e autorizações e mandado de segurança.
+- **Criminal e trânsito**: defesa em ações penais, defesa em processo de suspensão do direito de dirigir e recursos de multas (defesa prévia, JARI e CETRAN).
+- **Ambiental e eleitoral**: autos de infração e embargos ambientais; assessoria a candidatos.
+
+## Departamento privado (à frente: Anthony Mortari)
+
+- **Família e sucessões**: inventário judicial e extrajudicial (em cartório), doação com reserva de usufruto, ITCMD, divórcio, guarda e alimentos, união estável e regime de bens e partilha.
 - **Golpe do PIX e fraudes bancárias**: ações contra bancos e fintechs por golpe do PIX, falsa central, falso gerente, fraude e clonagem de cartões e transações fora do perfil do cliente; cobrança e negativação indevidas; revisão de contratos e encargos bancários; superendividamento; defeitos de produtos e serviços.
+- **Cível e recuperação de crédito**: indenizações, ações de cobrança, execução de título extrajudicial, penhora de salário e de bens e acidentes de trânsito.
 - **Empresas e contratos**: defesa cível de empresas, contratos empresariais e com fornecedores, prestação de serviços, distratos e rescisões, notificações extrajudiciais e consultoria preventiva.
 - **Trabalhista**: reclamações trabalhistas, defesa de empresas com preposição em audiências, verbas rescisórias, horas extras e adicionais, acordos e rescisões.
 - **Condomínios e imóveis**: assessoria a síndicos e condomínios (convenção, regimento e assembleias), cobrança condominial, due diligence imobiliária, compra e venda, locação, usucapião, regularização de imóveis e cancelamento de indisponibilidades.
-- **Família e sucessões**: inventário judicial e extrajudicial (em cartório), doação com reserva de usufruto, ITCMD, divórcio, guarda e alimentos, união estável e regime de bens e partilha.
-- **Cível e recuperação de crédito**: indenizações, ações de cobrança, execução de título extrajudicial, penhora de salário e de bens e acidentes de trânsito.
-- **Criminal e trânsito**: defesa em ações penais, defesa em processo de suspensão do direito de dirigir e recursos de multas (defesa prévia, JARI e CETRAN).
-- **Outras áreas**: direito ambiental e eleitoral.
 
 ## Onde atuamos
 
@@ -40,13 +43,14 @@ Justiça Estadual do Paraná, Justiça Federal (incluindo o TRF4 e os Juizados E
 
 ## Sócios
 
-- **Matheus Barbosa**, OAB/PR 132.397. Graduado em Direito pela Universidade Estadual de Londrina (UEL) e pós-graduado em Direito Público. Foi assessor de juiz em Vara da Fazenda Pública e em Vara Cível. Cursa Ciência de Dados e Inteligência Artificial na UEL. Atua em precatórios, previdenciário (INSS e servidores públicos), direito público, golpes bancários e direito do consumidor, condomínios e imóveis.
-- **Anthony Mortari**, OAB/PR 130.304. Bacharel em Direito pela Universidade Estadual de Londrina (UEL). Presidente do Grupo de Estudos em Processo Civil da UEL. Atua em direito bancário, empresarial, trabalhista para empresas e família e sucessões.
+- **Matheus Barbosa**, OAB/PR 132.397. Graduado em Direito pela Universidade Estadual de Londrina (UEL) e pós-graduado em Direito Público. Foi assessor de juiz em Vara da Fazenda Pública e em Vara Cível. Cursa Ciência de Dados e Inteligência Artificial na UEL. Está à frente do departamento público.
+- **Anthony Mortari**, OAB/PR 130.304. Bacharel em Direito pela Universidade Estadual de Londrina (UEL). Presidente do Grupo de Estudos em Processo Civil da UEL. Está à frente do departamento privado.
 
 ## Páginas
 
-- [Início](https://barbosamortari.com.br/): áreas de atuação, escritório, sócios, artigos e contato
-- [Áreas de Atuação](https://barbosamortari.com.br/areas-de-atuacao): detalhamento de cada área
+- [Início](https://barbosamortari.com.br/): departamentos, escritório, sócios, blog e contato
+- [Departamento público](https://barbosamortari.com.br/departamento-publico): servidores, policiais militares, precatórios, INSS e direito administrativo
+- [Departamento privado](https://barbosamortari.com.br/departamento-privado): família, bancário, cível, empresas, trabalhista e condomínios
 - [Golpe do PIX e fraudes bancárias](https://barbosamortari.com.br/areas-de-atuacao/golpe-do-pix-e-fraudes-bancarias): quando o banco responde, o que fazer logo após o golpe (MED do PIX) e como funciona a ação
 - [Precatórios e RPVs](https://barbosamortari.com.br/areas-de-atuacao/precatorios-e-rpv): cessão de precatórios, deságio, mudanças da EC 136/2025 e precatório de pessoa falecida
 - [Servidor público](https://barbosamortari.com.br/areas-de-atuacao/servidor-publico): aposentadoria no RPPS e na ParanaPrevidência, abono de permanência, pensão e isenções por doença grave
@@ -54,9 +58,6 @@ Justiça Estadual do Paraná, Justiça Federal (incluindo o TRF4 e os Juizados E
 - [Blog](https://barbosamortari.com.br/blog): artigos informativos
 - [Contato](https://barbosamortari.com.br/contato): e-mail, WhatsApp e endereço
 
-## Artigos
+## Artigos e notícias
 
-- [Revisão de juros em contratos bancários: quando ela é possível](https://barbosamortari.com.br/blog/revisao-de-juros-em-contratos-bancarios)
-- [Inadimplência condominial: caminhos para uma cobrança eficiente](https://barbosamortari.com.br/blog/cobranca-de-cotas-condominiais)
-- [Due diligence imobiliária: o que verificar antes de comprar um imóvel](https://barbosamortari.com.br/blog/due-diligence-imobiliaria)
-- [Nova Lei de Licitações: pontos de atenção para fornecedores](https://barbosamortari.com.br/blog/nova-lei-de-licitacoes-fornecedores)
+{{artigos}}

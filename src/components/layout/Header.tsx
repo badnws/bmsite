@@ -43,9 +43,9 @@ export function Header() {
           </Link>
           <nav
             aria-label="Principal"
-            className="hidden items-center gap-7 lg:flex"
+            className="hidden items-center gap-6 xl:flex"
           >
-            {site.sections.map((l) => (
+            {site.menu.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}
@@ -57,19 +57,18 @@ export function Header() {
           </nav>
           <Button
             asChild
-            variant="whatsapp"
             size="sm"
-            className="hidden lg:inline-flex"
+            className="hidden xl:inline-flex"
           >
             <a href={site.whatsapp} target="_blank" rel="noreferrer">
-              <MessageCircle aria-hidden /> Falar pelo WhatsApp
+              Falar pelo WhatsApp
             </a>
           </Button>
           <Button
             ref={toggle}
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="xl:hidden"
             aria-label="Abrir menu"
             aria-expanded={open}
             aria-controls="menu-movel"
@@ -84,7 +83,7 @@ export function Header() {
       {/* Ao fechar, a visibilidade só muda depois da animação; ao abrir, muda na hora (para o foco entrar no menu). */}
       <div
         className={cn(
-          "fixed inset-0 z-[60] lg:hidden",
+          "fixed inset-0 z-[60] xl:hidden",
           open ? "visible" : "invisible transition-[visibility] duration-300",
         )}
       >
@@ -122,7 +121,7 @@ export function Header() {
             </button>
           </div>
           <nav aria-label="Menu" className="mt-10 flex flex-col px-7">
-            {site.sections.map((l) => (
+            {site.menu.map((l) => (
               <Link
                 key={l.to}
                 to={l.to}

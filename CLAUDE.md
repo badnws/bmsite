@@ -1,0 +1,49 @@
+# Site do Barbosa & Mortari Advogados
+
+Site estático (Vite + React, pré-renderizado) de barbosamortari.com.br. A branch `main` é a que a Coolify publica. Este repositório é público: nada de nome de cliente, número de processo ou dado interno em arquivo ou commit.
+
+- Build: `npm run build` (gera `dist/`, sitemap, `feed.xml` e `llms.txt`).
+- Textos: `src/data/` (departamentos, matérias, sócios, etapas) e `src/lib/site.ts` (contatos).
+- Blog: um arquivo Markdown por publicação em `content/blog/`.
+
+## Publicar no blog
+
+Os sócios mandam a notícia, o artigo ou o link. O papel aqui é de editor e revisor. Decisão deles: publicação de blog vai direto para o ar, sem pedir confirmação. Isso vale só para publicações do blog; mudança de design ou de outras páginas é mostrada antes.
+
+1. **Revisar o texto.** Corrigir português e clareza sem mudar o que o autor sustenta. Conferir na fonte oficial toda lei, súmula, tema e decisão citada: número, órgão, data e o que foi decidido. O que não puder ser confirmado sai do texto, e o autor é avisado. Se o erro mudar a conclusão do texto, não publicar: perguntar.
+2. **Não copiar.** Notícia de outro veículo é reescrita com palavras próprias, com `fonte` e `fonte_url`, dizendo o que muda para o leitor.
+3. **Criar** `content/blog/<endereco-curto-sem-acento>.md`:
+
+   ```
+   ---
+   titulo: Até 70 caracteres, dizendo o assunto
+   resumo: Uma ou duas frases, até 160 caracteres
+   tipo: noticia
+   departamento: publico
+   assunto: Previdenciário
+   data: 2027-01-05
+   autor: Matheus Barbosa
+   fonte: STJ
+   fonte_url: https://www.stj.jus.br/...
+   ---
+
+   Texto em Markdown, com intertítulos em ##.
+   ```
+
+   `tipo`: `artigo` ou `noticia`. `departamento`: `publico` ou `privado`. `autor`: `Matheus Barbosa` (público), `Anthony Mortari` (privado) ou `Barbosa & Mortari Advogados`. Opcionais: `atualizado`, `fonte`, `fonte_url`, `imagem` (caminho em `public/`, ex.: `assets/blog/x.webp`) e `imagem_descricao`.
+4. **Conferir** com `npm run build`. Cabeçalho errado interrompe o build.
+5. **Publicar**: commit só da publicação e push na `main`. Depois abrir `https://barbosamortari.com.br/blog/<endereco>` e informar o link. Se não der para abrir o site, dizer que o envio foi feito e que a página no ar não foi conferida.
+
+Corrigir publicação antiga: editar o arquivo e preencher `atualizado`. Não renomear arquivo publicado, porque o nome é o endereço.
+
+## Texto
+
+- Frases diretas, com o fato primeiro. Sem travessão, sem pergunta retórica, sem trio de adjetivos, sem "não é só X, é Y", sem frase de efeito no fim.
+- Evitar: "no cenário atual", "vale ressaltar", "é fundamental", "de forma estratégica", "soluções personalizadas", "segurança e celeridade", "descubra", "entenda tudo sobre".
+- Termo técnico é explicado na primeira vez que aparece.
+- Provimento 205/2021 da OAB: conteúdo informativo. Sem promessa ou resultado obtido, sem caso ou cliente do escritório, sem preço, "consulta gratuita", comparação com outros escritórios ou chamada para contratar.
+- O escritório se apresenta por departamentos (público, com Matheus Barbosa; privado, com Anthony Mortari), não por "áreas de atuação". Os endereços `/areas-de-atuacao/...` continuam só para não perder posição no Google.
+
+## Fotos
+
+Substituir em `public/assets/`: `matheus.jpg` e `anthony.jpg` (retratos 4:5) com as versões `-600`, `-720` e `-880` em WebP (o número é a largura), e `equipe.jpg` com `equipe.webp` (os dois juntos, na abertura da página inicial). Ajustar `width` e `height` em `Index.tsx` se a proporção mudar. Só recorte, luz e cor; não alterar rosto ou corpo.

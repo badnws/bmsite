@@ -1,30 +1,22 @@
-import { Link } from "react-router-dom";
-import { ArrowRight, MessageCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Reveal } from "@/components/motion/Reveal";
 import { site } from "@/lib/site";
 
 export function ContactBand() {
+  const [phone] = site.phones;
   return (
-    <section className="bg-paper">
-      <Reveal className="container flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center md:py-20">
-        <div className="flex max-w-xl flex-col gap-3">
-          <h2 className="font-display text-4xl font-medium leading-tight text-navy-950">Precisa de orientação jurídica?</h2>
-          <p className="text-[15px] leading-relaxed text-muted-foreground">Converse diretamente com os sócios e receba uma análise técnica do seu caso.</p>
+    <section className="bg-navy-950 text-navy-200">
+      <div className="container flex flex-col items-start justify-between gap-8 py-16 md:flex-row md:items-center">
+        <div>
+          <h2 className="font-serif text-[30px] leading-tight text-white">Fale com o escritório</h2>
+          <p className="mt-2 text-[15px] leading-relaxed">Atendimento presencial em Londrina e on-line para outras cidades.</p>
         </div>
-        <div className="flex flex-wrap gap-3">
-          <Button asChild size="lg">
-            <Link to="/contato">
-              Fale conosco <ArrowRight />
-            </Link>
-          </Button>
-          <Button asChild size="lg" variant="outline">
-            <a href={site.whatsapp} target="_blank" rel="noreferrer">
-              <MessageCircle /> WhatsApp
-            </a>
+        <div className="flex flex-wrap items-center gap-x-8 gap-y-5">
+          <a href={phone.href} className="font-serif text-[26px] tabular-nums text-white hover:text-gold-200">{phone.label}</a>
+          <Button asChild size="lg" variant="accent">
+            <a href={site.whatsapp} target="_blank" rel="noreferrer">Falar pelo WhatsApp</a>
           </Button>
         </div>
-      </Reveal>
+      </div>
     </section>
   );
 }

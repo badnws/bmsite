@@ -9,7 +9,7 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const dist = join(root, "dist");
 const ssrDir = join(root, "dist-ssr");
 
-const { render, routes, siteUrl } = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
+const { render, routes, siteUrl, posts } = await import(pathToFileURL(join(ssrDir, "entry-server.js")).href);
 const template = await readFile(join(dist, "index.html"), "utf8");
 
 const esc = (s) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
@@ -72,5 +72,30 @@ const sitemap =
   "\n</urlset>\n";
 await emit(join(dist, "sitemap.xml"), sitemap);
 console.log("  ✓ sitemap.xml (" + routes.length + " URLs)");
+
+// Endereço antigo da lista de áreas: leva para os departamentos na página inicial.
+await emit(
+  join(dist, "areas-de-atuacao", "index.html"),
+  `<!doctype html><html lang="pt-BR"><meta charset="utf-8"><title>Departamentos</title><link rel="canonical" href="${siteUrl}/"><meta http-equiv="refresh" content="0; url=/#departamentos"><a href="/#departamentos">Departamentos</a></html>\n`,
+);
+
+// Lista de publicações no llms.txt e no feed RSS.
+const llmsFile = join(dist, "llms.txt");
+const llms = await readFile(llmsFile, "utf8");
+if (!llms.includes("{{artigos}}")) throw new Error("public/llms.txt sem o marcador {{artigos}}");
+await writeFile(llmsFile, llms.replace("{{artigos}}", posts.map((p) => `- [${p.title}](${siteUrl}/blog/${p.slug}): ${p.excerpt}`).join("\n")));
+
+const feedItems = posts
+  .slice(0, 30)
+  .map((p) => {
+    const link = `${siteUrl}/blog/${p.slug}`;
+    return `<item><title>${esc(p.title)}</title><link>${link}</link><guid>${link}</guid><pubDate>${new Date(p.date + "T12:00:00Z").toUTCString()}</pubDate><description>${esc(p.excerpt)}</description></item>`;
+  })
+  .join("\n");
+await emit(
+  join(dist, "feed.xml"),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<rss version="2.0"><channel><title>Barbosa &amp; Mortari Advogados</title><link>${siteUrl}/blog</link><description>Artigos e notícias do escritório</description><language>pt-BR</language>\n${feedItems}\n</channel></rss>\n`,
+);
+console.log("  ✓ llms.txt e feed.xml (" + posts.length + " publicações)");
 
 await rm(ssrDir, { recursive: true, force: true });

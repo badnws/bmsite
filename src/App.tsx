@@ -1,8 +1,8 @@
-import { BrowserRouter, HashRouter, Route, Routes } from "react-router-dom";
+import { BrowserRouter, HashRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Layout } from "@/components/layout/Layout";
 import Index from "@/pages/Index";
 import Escritorio from "@/pages/Escritorio";
-import AreasAtuacao from "@/pages/AreasAtuacao";
+import Department from "@/pages/Department";
 import AreaDetail from "@/pages/AreaDetail";
 import Equipe from "@/pages/Equipe";
 import Blog from "@/pages/Blog";
@@ -17,7 +17,10 @@ export function AppRoutes() {
       <Route element={<Layout />}>
         <Route index element={<Index />} />
         <Route path="escritorio" element={<Escritorio />} />
-        <Route path="areas-de-atuacao" element={<AreasAtuacao />} />
+        <Route path="departamento-publico" element={<Department slug="publico" />} />
+        <Route path="departamento-privado" element={<Department slug="privado" />} />
+        {/* Endereço antigo; no site publicado, scripts/prerender.mjs gera o redirecionamento. */}
+        <Route path="areas-de-atuacao" element={<Navigate to="/#departamentos" replace />} />
         <Route path="areas-de-atuacao/:slug" element={<AreaDetail />} />
         <Route path="equipe" element={<Equipe />} />
         <Route path="blog" element={<Blog />} />

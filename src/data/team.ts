@@ -1,32 +1,43 @@
-export type Member = { name: string; initials: string; role: string; oab: string; bio: string[]; focus: string[]; photo?: string; credentials: string; practice: string };
+import type { DepartmentSlug } from "@/data/departments";
+
+export type Member = {
+  name: "Matheus Barbosa" | "Anthony Mortari";
+  oab: string;
+  department: DepartmentSlug;
+  /** Foto 4:5 em public/assets, com as versões -600, -720 e -880 em WebP (ver CLAUDE.md). */
+  photo: string;
+  /** Página inicial e página do departamento. */
+  short: string;
+  /** Página da equipe. */
+  bio: string[];
+};
 
 export const team: Member[] = [
   {
     name: "Matheus Barbosa",
-    initials: "MB",
-    role: "Sócio · Especialista em Direito Público",
     oab: "OAB/PR 132.397",
+    department: "publico",
     photo: "assets/matheus.jpg",
+    short:
+      "Foi assessor de juiz em Vara da Fazenda Pública, onde correm as ações contra o Estado e o município, e em Vara Cível. É formado em Direito pela UEL e pós-graduado em Direito Público.",
     bio: [
-      "Graduado em Direito pela Universidade Estadual de Londrina (UEL) e pós-graduado em Direito Público. Atuou no Poder Judiciário como assessor de juiz em Vara da Fazenda Pública e em Vara Cível.",
-      "No escritório, concentra-se no direito público — improbidade administrativa, licitações, saúde pública (SUS), servidores públicos e terceiro setor (associações e cooperativas) —, além do direito condominial e imobiliário. Membro fundador do Grupo de Estudos em Processo Civil da UEL.",
+      "Está à frente do departamento público. Atende servidores, policiais militares, segurados do INSS e credores de precatórios.",
+      "Foi assessor de juiz em Vara da Fazenda Pública, onde correm as ações contra o Estado e o município, e em Vara Cível.",
+      "É formado em Direito pela Universidade Estadual de Londrina (UEL), pós-graduado em Direito Público e membro fundador do Grupo de Estudos em Processo Civil da UEL. Hoje cursa Ciência de Dados e Inteligência Artificial, também na UEL, e cuida da tecnologia do escritório.",
     ],
-    credentials: "Graduado em Direito pela Universidade Estadual de Londrina (UEL) e pós-graduado em Direito Público. Foi assessor de juiz em Vara da Fazenda Pública e em Vara Cível. Cursa Ciência de Dados e Inteligência Artificial na UEL.",
-    practice: "Atua em precatórios, previdenciário (INSS e servidores públicos), direito público, golpes bancários e direito do consumidor, condomínios e imóveis.",
-    focus: ["Direito Público", "Improbidade", "Licitações", "SUS", "Servidores", "Terceiro Setor", "Condominial", "Imobiliário"],
   },
   {
     name: "Anthony Mortari",
-    initials: "AM",
-    role: "Sócio",
     oab: "OAB/PR 130.304",
+    department: "privado",
     photo: "assets/anthony.jpg",
+    short:
+      "Atende famílias em divórcios e inventários, vítimas de fraude bancária e empresas em ações cíveis e trabalhistas. É formado em Direito pela UEL e preside o Grupo de Estudos em Processo Civil da universidade.",
     bio: [
-      "Bacharel em Direito pela Universidade Estadual de Londrina (UEL). Conduz a frente de direito privado do escritório, com atuação em direito civil — incluindo família e sucessões (divórcios, alimentos, inventários e partilhas) —, bancário e empresarial.",
-      "Presidente do Grupo de Estudos em Processo Civil da UEL.",
+      "Está à frente do departamento privado. Atende famílias em divórcios, pensões e inventários, vítimas de fraude bancária e empresas em ações cíveis e trabalhistas.",
+      "É formado em Direito pela Universidade Estadual de Londrina (UEL) e preside o Grupo de Estudos em Processo Civil da UEL.",
     ],
-    credentials: "Bacharel em Direito pela Universidade Estadual de Londrina (UEL). Presidente do Grupo de Estudos em Processo Civil da UEL.",
-    practice: "Atua em direito bancário, empresarial, trabalhista para empresas e família e sucessões.",
-    focus: ["Direito Privado", "Civil", "Família", "Inventários", "Bancário", "Empresarial"],
   },
 ];
+
+export const memberByName = (name: string) => team.find((m) => m.name === name);

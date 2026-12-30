@@ -1,4 +1,6 @@
+import { Link } from "react-router-dom";
 import { Logo } from "@/components/brand/Logo";
+import { departments } from "@/data/departments";
 import { site } from "@/lib/site";
 
 export function Footer() {
@@ -11,10 +13,12 @@ export function Footer() {
             Sociedade de advogados inscrita na {site.registration.oab}. CNPJ {site.registration.cnpj}.
           </p>
         </div>
-        <ul className="flex flex-col gap-1.5 leading-relaxed">
-          {site.partners.map((p) => (
-            <li key={p.oab}>
-              {p.name}, {p.oab}
+        <ul className="flex flex-col gap-4 leading-relaxed">
+          {departments.map((d) => (
+            <li key={d.slug}>
+              <Link to={d.path} className="text-white hover:text-gold-200">{d.name}</Link>
+              <br />
+              {d.lead}, {site.partners.find((p) => p.name === d.lead)?.oab}
             </li>
           ))}
         </ul>
@@ -22,6 +26,7 @@ export function Footer() {
           <span>{site.address.street}</span>
           <span>{site.address.cityLine.replace(" · ", ", ")}</span>
           <a href={"mailto:" + site.email} className="hover:text-silver">{site.email}</a>
+          <Link to="/blog" className="hover:text-silver">Blog</Link>
         </div>
       </div>
       <div className="container flex flex-col gap-2 border-t border-white/[0.08] py-6 text-xs text-navy-300 md:flex-row md:justify-between">

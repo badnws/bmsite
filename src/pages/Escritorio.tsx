@@ -1,44 +1,41 @@
+import { Link } from "react-router-dom";
 import { Page } from "@/components/motion/Page";
-import { Reveal } from "@/components/motion/Reveal";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { ContactBand } from "@/components/layout/ContactBand";
-import { RomanHeading } from "@/components/brand/RomanHeading";
-import { Eyebrow } from "@/components/brand/Eyebrow";
-import { pillars } from "@/data/pillars";
+import { departments } from "@/data/departments";
+import { steps } from "@/data/office";
 import { asset } from "@/lib/utils";
 
 export default function Escritorio() {
   return (
-    <Page title="Escritório de advocacia em Londrina" description="Conheça o Barbosa & Mortari Advogados, escritório em Londrina/PR com atuação consultiva e contenciosa conduzida pessoalmente pelos sócios." image="assets/equipe.jpg">
-      <PageHeader
-        eyebrow="O escritório"
-        title="Advocacia estratégica e especializada"
-        description="Sediado em Londrina/PR, o Barbosa & Mortari Advogados atua de forma consultiva e contenciosa para pessoas físicas, empresas, condomínios e entes públicos."
-      />
-      <section className="container grid gap-16 py-24 lg:grid-cols-[1.1fr_1fr]">
-        <Reveal className="flex flex-col gap-6 text-[15px] leading-[1.8] text-foreground/90">
-          <Eyebrow>Quem somos</Eyebrow>
-          <h2 className="font-display text-4xl font-medium leading-tight text-navy-950 md:text-5xl">Personalidade e, ao mesmo tempo, sobriedade.</h2>
-          <p>
-            O escritório nasceu da convicção de que a boa advocacia combina profundidade técnica com uma relação de confiança. Por isso, cada demanda é conduzida pessoalmente pelos sócios, do primeiro atendimento à conclusão.
-          </p>
-          <p>
-            Dentre nossas áreas, atuamos em direito público, bancário, administrativo, civil, contratual, imobiliário, condominial, previdenciário e trabalhista — áreas em que a prevenção de riscos é tão importante quanto a defesa em juízo.
-          </p>
-        </Reveal>
-        <Reveal delay={0.1} className="relative overflow-hidden rounded-sm bg-navy-950">
-          <img src={asset("assets/equipe.webp")} alt="Matheus Barbosa e Anthony Mortari, sócios do escritório" width={746} height={987} decoding="async" className="aspect-[4/5] w-full object-cover" />
-          <div className="absolute inset-x-0 bottom-0 h-1 bg-gold-foil" />
-        </Reveal>
-      </section>
-      <section className="border-t bg-background">
-        <div className="container grid gap-12 py-20 md:grid-cols-3">
-          {pillars.map((p, i) => (
-            <Reveal key={p.title} delay={i * 0.06} className="flex flex-col gap-3">
-              <RomanHeading n={i + 1} title={p.title} />
-              <p className="text-sm leading-relaxed text-muted-foreground">{p.text}</p>
-            </Reveal>
+    <Page title="Escritório de advocacia em Londrina" description="Barbosa & Mortari Advogados, no Centro de Londrina/PR: departamento público com Matheus Barbosa e departamento privado com Anthony Mortari." image="assets/og-escritorio.jpg">
+      <PageHeader title="O escritório" description="Fundado por Matheus Barbosa e Anthony Mortari, formados pela Universidade Estadual de Londrina. Fica na Rua Pernambuco, no Centro de Londrina, e atende on-line clientes de outras cidades." />
+      <img src={asset("assets/escritorio-sala.webp")} srcSet={`${asset("assets/escritorio-sala-1280.webp")} 1280w, ${asset("assets/escritorio-sala.webp")} 2000w`} sizes="100vw" alt="Sala do escritório, com duas mesas de atendimento" width={2000} height={1119} decoding="async" className="aspect-[4/3] w-full object-cover md:aspect-[21/9]" />
+      <section aria-labelledby="divisao" className="container grid gap-8 py-20 md:grid-cols-12 md:gap-12 md:py-28">
+        <h2 id="divisao" className="font-serif text-[32px] leading-tight text-navy-950 md:col-span-4 md:text-[38px]">Dois departamentos</h2>
+        <div className="grid gap-10 sm:grid-cols-2 md:col-span-8">
+          {departments.map((d) => (
+            <div key={d.slug} className="border-t border-navy-200 pt-6">
+              <h3 className="font-serif text-[25px] leading-snug text-navy-950">
+                <Link to={d.path} className="underline decoration-gold-500 decoration-1 underline-offset-[6px] hover:decoration-navy-950">{d.name}</Link>
+              </h3>
+              <p className="mt-1.5 text-sm text-navy-600">Com {d.lead}</p>
+              <p className="mt-4 text-[16px] leading-relaxed text-navy-800">{d.intro[0]}</p>
+            </div>
           ))}
+        </div>
+      </section>
+      <section aria-labelledby="como" className="bg-navy-50">
+        <div className="container grid gap-8 py-20 md:grid-cols-12 md:gap-12 md:py-28">
+          <h2 id="como" className="font-serif text-[32px] leading-tight text-navy-950 md:col-span-4 md:text-[38px]">Como um caso anda aqui</h2>
+          <ol className="md:col-span-8">
+            {steps.map((s) => (
+              <li key={s.title} className="grid gap-2 border-t border-navy-200 py-6 sm:grid-cols-[230px_1fr] sm:gap-8">
+                <h3 className="font-serif text-[21px] leading-snug text-navy-950">{s.title}</h3>
+                <p className="text-[16px] leading-relaxed text-navy-800">{s.text}</p>
+              </li>
+            ))}
+          </ol>
         </div>
       </section>
       <ContactBand />

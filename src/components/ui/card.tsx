@@ -12,7 +12,7 @@ const CardHeader = React.forwardRef<HTMLDivElement, React.HTMLAttributes<HTMLDiv
 CardHeader.displayName = "CardHeader";
 
 const CardTitle = React.forwardRef<HTMLHeadingElement, React.HTMLAttributes<HTMLHeadingElement>>(({ className, ...props }, ref) => (
-  <h3 ref={ref} className={cn("font-display text-2xl font-medium leading-tight text-navy-950", className)} {...props} />
+  <h3 ref={ref} className={cn("font-serif text-2xl font-medium leading-tight text-navy-950", className)} {...props} />
 ));
 CardTitle.displayName = "CardTitle";
 
